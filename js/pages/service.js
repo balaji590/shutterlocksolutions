@@ -21,6 +21,18 @@
     return params.get("service");
   }
 
+  function addNoindex() {
+    // Guard against duplicates — safe to call even if a robots tag
+    // somehow already exists (e.g. re-entrant boot in dev/testing).
+    let robots = document.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.setAttribute("name", "robots");
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute("content", "noindex");
+  }
+
   function renderNotFound() {
     const main = document.createElement("section");
     main.className = "problem";
@@ -48,6 +60,7 @@
 
       if (!service) {
         console.error("Service page: no matching service for slug '" + slug + "'.");
+        addNoindex();
         renderNotFound();
         window.SLSShared.FooterComponent.render("../index.html");
         window.SLSShared.HeaderComponent.bind();

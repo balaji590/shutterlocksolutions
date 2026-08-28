@@ -19,9 +19,10 @@
 <title>Our Services | ShutterLockSolutions</title>
 <meta name="description" content="Website development, e-commerce, billing software, digital marketing and SEO — digital solutions from ShutterLockSolutions.">
 <meta name="theme-color" content="#060B16">
-<meta name="robots" content="noindex" id="seo-robots-fallback">
-<!-- Removed by servicePage.js once a valid ?service= slug resolves, so the
-     page is indexable at its canonical per-service URL and not as a bare shell. -->
+<!-- No static robots/noindex here: this shell serves all six valid,
+     sitemap-listed service URLs, so it ships indexable by default. The
+     one case that needs suppressing — an invalid/missing ?service= slug —
+     gets noindex added at runtime by js/pages/service.js instead. -->
 <link rel="icon" type="image/png" href="../assets/logo-mark.png">
 
 <!-- LCP preload for the service-hero banner image. The banner filename
