@@ -39,7 +39,6 @@ window.SITE_CONTENT = {
     { label: "Services", href: "#services" },
     { label: "How We Work", href: "#process" },
     { label: "Our Work", href: "#work" },
-    { label: "Pricing", href: "#pricing" },
     { label: "About", href: "#why" },
     { label: "FAQ", href: "#faq" },
     { label: "Contact", href: "#contact" },
@@ -192,18 +191,6 @@ window.SITE_CONTENT = {
       { label: "Motion Graphics Reel", video: "assets/reels/map-recap.mp4", poster: "assets/reels/map-recap.jpg" },
       { label: "AI Phone Explainer", video: "assets/reels/widget.mp4", poster: "assets/reels/widget.jpg" },
       { label: "AI Character Explainer", video: "assets/reels/face-fix.mp4", poster: "assets/reels/face-fix.jpg" },
-    ],
-  },
-
-  pricing: {
-    tag: "Video Packages",
-    heading: "Clear prices. No guesswork.",
-    lead: "Pick a pack, send us your clips on WhatsApp, and we take it from there.",
-    cta: "Book on WhatsApp",
-    plans: [
-      { name: "Single Reel", price: "₹499", unit: "per reel", points: ["1 vertical video, up to 30 sec", "Cuts, captions and sound design", "Ready for Instagram and YouTube Shorts"] },
-      { name: "Growth Pack", price: "₹1,999", unit: "5 reels", featured: true, badge: "Best value", points: ["5 vertical videos, up to 30 sec each", "Cuts, captions and sound design", "One consistent style for your brand"] },
-      { name: "AI Promo Video", price: "₹1,499", unit: "per video", points: ["AI-generated promo, up to 30 sec", "Script and on-screen text", "Built around your product or offer"] },
     ],
   },
 
