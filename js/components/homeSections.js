@@ -127,6 +127,7 @@
 
       const logoLink = h("a", { href: basePath ? "../index.html" : "#top", class: "pill-logo", "aria-label": C.brand.name + " home" }, [
         logoImg(assetPrefix),
+        h("span", { class: "site-name" }, [C.brand.name]),
       ]);
 
       const deskNav = h("nav", { class: "desknav" }, [
