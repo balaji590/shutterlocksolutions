@@ -39,6 +39,7 @@ window.SITE_CONTENT = {
     { label: "Services", href: "#services" },
     { label: "How We Work", href: "#process" },
     { label: "Our Work", href: "#work" },
+    { label: "Pricing", href: "#pricing" },
     { label: "About", href: "#why" },
     { label: "FAQ", href: "#faq" },
     { label: "Contact", href: "#contact" },
@@ -176,6 +177,31 @@ window.SITE_CONTENT = {
       { num: "02", title: "Plan", description: "We define the right digital solution for you.", label: "We propose the approach", icon: "plan" },
       { num: "03", title: "Build", description: "We design and develop the full experience.", label: "We design and develop", icon: "build" },
       { num: "04", title: "Grow", description: "We help you improve your digital presence over time.", label: "Live, then improved", icon: "grow" },
+    ],
+  },
+
+  // Sample reels. Add a video path to each item; the section stays hidden until
+  // at least one item has a video.
+  reels: {
+    tag: "Our Edits",
+    heading: "Watch the work before you book.",
+    items: [
+      { label: "Product Promo", video: "" },
+      { label: "Shop / Business Reel", video: "" },
+      { label: "Event Highlight", video: "" },
+      { label: "AI Promo Video", video: "" },
+    ],
+  },
+
+  pricing: {
+    tag: "Video Packages",
+    heading: "Clear prices. No guesswork.",
+    lead: "Pick a pack, send us your clips on WhatsApp, and we take it from there.",
+    cta: "Book on WhatsApp",
+    plans: [
+      { name: "Single Reel", price: "₹499", unit: "per reel", points: ["1 vertical video, up to 30 sec", "Cuts, captions and sound design", "Ready for Instagram and YouTube Shorts"] },
+      { name: "Growth Pack", price: "₹1,999", unit: "5 reels", featured: true, badge: "Best value", points: ["5 vertical videos, up to 30 sec each", "Cuts, captions and sound design", "One consistent style for your brand"] },
+      { name: "AI Promo Video", price: "₹1,499", unit: "per video", points: ["AI-generated promo, up to 30 sec", "Script and on-screen text", "Built around your product or offer"] },
     ],
   },
 

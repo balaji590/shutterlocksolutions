@@ -804,6 +804,42 @@
     },
   };
 
+  const ReelsComponent = {
+    render() {
+      const r = C.reels;
+      const preview = window.location.search.indexOf("preview=1") !== -1;
+      const items = r.items.filter((i) => i.video || preview);
+      if (!items.length) return;
+      mount("reels-mount", h("section", { class: "reels", id: "reels" }, [
+        h("div", { class: "vp-head reveal" }, [h("span", { class: "tag mono" }, [r.tag]), h("h2", {}, [r.heading])]),
+        h("div", { class: "reels-grid" }, items.map((i) => h("figure", { class: "reel-card reveal" }, [
+          i.video
+            ? h("video", { src: i.video, controls: "controls", preload: "metadata", playsinline: "playsinline" })
+            : h("div", { class: "reel-empty" }, ["Your video here"]),
+          h("figcaption", {}, [i.label]),
+        ]))),
+      ]));
+    },
+  };
+
+  const PricingComponent = {
+    render() {
+      const p = C.pricing;
+      mount("pricing-mount", h("section", { class: "pricing", id: "pricing" }, [
+        h("div", { class: "vp-head reveal" }, [h("span", { class: "tag mono" }, [p.tag]), h("h2", {}, [p.heading]), h("p", {}, [p.lead])]),
+        h("div", { class: "price-grid" }, p.plans.map((plan) => h("div", { class: "price-card reveal" + (plan.featured ? " featured" : "") }, [
+          plan.badge ? h("span", { class: "price-badge" }, [plan.badge]) : null,
+          h("h3", {}, [plan.name]),
+          h("div", { class: "price-amount" }, [h("strong", {}, [plan.price]), h("span", {}, [plan.unit])]),
+          h("ul", {}, plan.points.map((t) => h("li", {}, [t]))),
+          h("a", { class: "btn-primary", target: "_blank", rel: "noopener",
+            href: whatsappLink("Hi ShutterLockSolutions, I want to book the " + plan.name + " (" + plan.price + ")."),
+            onclick: () => trackEvent("select_plan", { plan: plan.name }) }, [p.cta]),
+        ]))),
+      ]));
+    },
+  };
+
   const TransformComponent = {
     render() {
       const list = (points) => h("ul", {}, points.map((p) => h("li", {}, [p])));
@@ -1196,7 +1232,7 @@
           setTimeout(() => {
             if (!panel.classList.contains("open")) open();
             try { sessionStorage.setItem(AUTO_OPEN_KEY, "1"); } catch (err) {}
-          }, 1500);
+          }, 30000);
         }
       } catch (err) {
         // sessionStorage unavailable (e.g. strict privacy mode) — fall back
@@ -1264,7 +1300,7 @@
       // Hero -> Trust strip -> Journey -> Services -> Quiz -> Why ->
       // Portfolio -> Process -> Benefits -> FAQ -> CTA -> Contact -> Footer
       HeaderComponent, HeroComponent, ValueStripComponent, JourneyComponent,
-      ServicesComponent, QuizComponent, WhyComponent, WorkComponent, AiVideoComponent, ProcessComponent,
+      ServicesComponent, QuizComponent, WhyComponent, WorkComponent, ReelsComponent, AiVideoComponent, PricingComponent, ProcessComponent,
       TransformComponent, FaqComponent, CtaComponent, ContactComponent, FooterComponent,
       QuickEnquiryComponent,
     ],
