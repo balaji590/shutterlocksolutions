@@ -49,7 +49,7 @@ window.SITE_CONTENT = {
     eyebrow: "Digital Solutions For Growing Businesses",
     headline: "Your business deserves a stronger digital presence.",
     headlineAccentWords: 2, // number of trailing words (from headline) to highlight in accent color
-    lead: "From websites and e-commerce to billing software, digital marketing, SEO and AI-powered videos — we build digital solutions that help businesses grow.",
+    lead: "From websites and e-commerce to billing software, digital marketing, SEO, video editing and AI-powered videos — we build digital solutions that help businesses grow.",
     ctaPrimary: { label: "Start Your Project", href: "#contact" },
     ctaSecondary: { label: "Explore Our Services", href: "#services" },
   },
@@ -190,6 +190,8 @@ window.SITE_CONTENT = {
       { label: "Tutorial Reel", video: "assets/reels/pr-tips.mp4", poster: "assets/reels/pr-tips.jpg" },
       { label: "AI Promo Video", video: "assets/reels/muse-ads.mp4", poster: "assets/reels/muse-ads.jpg" },
       { label: "Motion Graphics Reel", video: "assets/reels/map-recap.mp4", poster: "assets/reels/map-recap.jpg" },
+      { label: "AI Phone Explainer", video: "assets/reels/widget.mp4", poster: "assets/reels/widget.jpg" },
+      { label: "AI Character Explainer", video: "assets/reels/face-fix.mp4", poster: "assets/reels/face-fix.jpg" },
     ],
   },
 

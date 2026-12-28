@@ -66,7 +66,7 @@
 
   function logoImg(assetPrefix, extraClass) {
     const src = (assetPrefix || "") + C.brand.logoSrc;
-    return h("img", { src, alt: C.brand.name + " logo", class: "logo-mark" + (extraClass ? " " + extraClass : ""), width: "759", height: "420" });
+    return h("img", { src, alt: C.brand.name + " logo", class: "logo-mark" + (extraClass ? " " + extraClass : ""), width: "48", height: "48" });
   }
 
   /* ---------------------------------------------------------------------
@@ -197,7 +197,7 @@
 
       const copy = h("div", { class: "hero-copy reveal in" }, [
         h("span", { class: "eyebrow" }, [C.hero.eyebrow]),
-        h("h1", {}, [plain + " ", h("span", { class: "accent", id: "hero-accent-word" }, [accent])]),
+        h("h1", {}, [h("span", { class: "h1-lead" }, [plain + " "]), h("span", { class: "accent", id: "hero-accent-word" }, [accent])]),
         h("p", { class: "lead" }, [C.hero.lead]),
         h("div", { class: "hero-actions" }, [
           h("a", { href: C.hero.ctaPrimary.href, class: "btn-primary" }, [C.hero.ctaPrimary.label + " →"]),
@@ -206,30 +206,29 @@
         h("div", { class: "hero-services-inline" }, C.services.items.map((s) => h("span", {}, [s.title]))),
       ]);
 
-      // Business Growth ecosystem — a custom illustration (real client
-      // artwork, not stock/AI-generated at request time) showing the six
-      // services connected around a central growth platform.
+      // Website we built plus two sample reels: the two things we deliver.
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const phone = (key, extra) => {
+        const v = h("video", { src: "assets/reels/" + key + ".mp4", poster: "assets/reels/" + key + ".jpg", loop: "", playsinline: "", preload: "metadata", "aria-label": "Sample AI video made by us" });
+        v.muted = true;
+        if (!reduceMotion) { v.autoplay = true; }
+        return h("div", { class: "hc-phone " + extra }, [v]);
+      };
       const visual = h("div", { class: "hero-visual reveal in", id: "hero-visual" }, [
         h("div", { class: "hero-glow" }),
         h("div", { class: "hero-blob", "aria-hidden": "true" }),
-        h("picture", {}, [
-          h("source", {
-            srcset: "assets/hero-ecosystem-mobile.webp 760w, assets/hero-ecosystem.webp 1400w",
-            sizes: "(max-width: 980px) 90vw, 46vw",
-            type: "image/webp",
-          }),
-          h("img", {
-            class: "hero-ecosystem-img", src: "assets/hero-ecosystem.png",
-            srcset: "assets/hero-ecosystem-mobile.png 760w, assets/hero-ecosystem.png 1400w",
-            sizes: "(max-width: 980px) 90vw, 46vw",
-            alt: "Illustration of ShutterLockSolutions' connected digital services — website development, e-commerce, billing software, digital marketing, SEO and AI video — growing a business",
-            width: "1400", height: "956", loading: "eager", fetchpriority: "high",
-          }),
+        h("div", { class: "hc" }, [
+          h("figure", { class: "hc-win" }, [
+            h("div", { class: "hc-bar" }, [h("i"), h("i"), h("i"), h("span", {}, ["ecoconnex.in"])]),
+            h("img", { src: "assets/work/ecoconnex.webp", alt: "Eco Connex online store, a website built by us", width: "1280", height: "800", fetchpriority: "high" }),
+          ]),
+          phone("widget", "hc-right"),
+          squiggle("hero-sq"),
         ]),
       ]);
 
       const section = h("section", { class: "hero", id: "top" }, [
-        h("div", { class: "hero-grid-lines" }), copy, visual,
+        h("div", { class: "hero-art", "aria-hidden": "true" }, [h("span", { class: "orb" }), h("span", { class: "ring" }), h("span", { class: "pt p1" }), h("span", { class: "pt p2" }), h("span", { class: "pt p3" })]), copy, visual,
       ]);
       mount("hero-mount", section);
     },
@@ -319,79 +318,37 @@
     return h("svg", { viewBox: "0 0 22 22", width: "30", height: "30", fill: "none", "aria-hidden": "true", focusable: "false", html: JOURNEY_ICONS[key] || JOURNEY_ICONS.compass });
   }
 
+  // Hand-drawn loop used as a quiet connector between blocks.
+  function squiggle(cls) {
+    return h("svg", { class: "sq " + cls, viewBox: "0 0 150 90", "aria-hidden": "true", html: '<path pathLength="1" d="M6 80C10 34 52 4 74 26 92 46 58 66 54 42 49 10 112 6 144 58" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' });
+  }
+
+  // The journey: one website taking shape, told in alternating rows.
   const JourneyComponent = {
     render() {
       const j = C.journey;
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // Right-column map only (matches reference: text always sits to the
-      // right of its node, never alternating sides — a two-column layout
-      // with the heading fixed on the left, not a full-bleed zigzag).
-      // viewBox is intentionally wider than the node spread so there is
-      // always generous room for text to the right without ever
-      // approaching the column's own edge.
-      const nodePos = [
-        { x: 480, y: 90 },
-        { x: 250, y: 330 },
-        { x: 480, y: 570 },
-        { x: 250, y: 800 },
+      const line = (w) => h("i", { style: "width:" + w + "%" });
+      const site = () => h("img", { src: "assets/work/ecoconnex.webp", alt: "", width: "1280", height: "800", loading: "lazy" });
+      const frame = (cls, kids) => h("div", { class: "jy-win " + cls }, [h("div", { class: "jy-bar" }, [h("b"), h("b"), h("b")]), ...kids]);
+      const art = [
+        () => [
+          h("div", { class: "jy-note n1" }, [h("span", {}, ["Who buys from you?"]), line(82), line(56)]),
+          h("div", { class: "jy-note n2" }, [h("span", {}, ["What should the site do?"]), line(70), line(88), line(40)]),
+        ],
+        () => [frame("jy-wire", [h("div", { class: "jy-w" }, [
+          h("div", { class: "w-hero" }, [h("div", {}, [line(90), line(70), h("em")]), h("svg", { viewBox: "0 0 100 70", preserveAspectRatio: "none", html: '<path d="M0 0L100 70M100 0L0 70" stroke="currentColor" vector-effect="non-scaling-stroke"/>' })]),
+          h("div", { class: "w-cards" }, [h("u"), h("u"), h("u")]),
+        ])])],
+        () => [frame("", [site()])],
+        () => [frame("", [site()]), h("div", { class: "jy-chart" }, [h("span", {}, ["Visitors"]), h("svg", { viewBox: "0 0 160 60", html: '<path d="M2 54C30 50 42 44 62 40s34-6 52-20 28-14 42-16" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="156" cy="4" r="4.5" fill="#f2998a"/>' })])],
       ];
-      const pathD = "M480,90 C441,129 250,243 250,330 C250,408 480,492 480,570 C480,648 288,762 250,800";
-      const glowColors = ["#735DFF", "#C516E1", "#FF4B6C", "#FFD522"];
-
-      const svgRoute = h("svg", {
-        class: "journey-route", viewBox: "0 0 900 860", preserveAspectRatio: "none",
-        "aria-hidden": "true", focusable: "false",
-      }, [
-        h("defs", {}, [
-          h("linearGradient", { id: "journeyGrad", x1: "0", y1: "0", x2: "0", y2: "1" }, [
-            h("stop", { offset: "0%", "stop-color": "#735DFF" }),
-            h("stop", { offset: "38%", "stop-color": "#C516E1" }),
-            h("stop", { offset: "70%", "stop-color": "#FF4B6C" }),
-            h("stop", { offset: "100%", "stop-color": "#FFD522" }),
-          ]),
-        ]),
-        h("path", { class: "journey-route-glow", d: pathD }),
-        h("path", { class: "journey-route-line", d: pathD }),
-        h("circle", { class: "journey-route-dot", r: "6" }, reduceMotion ? [] : [
-          h("animateMotion", { dur: "9s", repeatCount: "indefinite", path: pathD }),
-        ]),
-      ]);
-
-      const nodes = j.steps.map((step, i) => {
-        const pos = nodePos[i];
-        return h("div", {
-          class: "journey-node reveal journey-node-" + step.num,
-          style: "left:" + (pos.x / 900 * 100) + "%;top:" + (pos.y / 860 * 100) + "%; --node-glow:" + glowColors[i] + ";",
-        }, [
-          h("div", { class: "journey-halo", "aria-hidden": "true" }),
-          h("div", { class: "journey-circle" }, [
-            h("span", { class: "journey-badge" }, [step.num]),
-            journeyIcon(step.icon),
-          ]),
-          h("div", { class: "journey-copy" }, [
-            h("h3", { style: "color:" + glowColors[i] + ";" }, [step.title.toUpperCase()]),
-            h("p", {}, [step.description]),
-            h("span", { class: "journey-underline", style: "background:" + glowColors[i] + ";" }, [
-              h("span", { class: "journey-underline-dot", style: "background:" + glowColors[i] + ";" }),
-            ]),
-          ]),
-        ]);
-      });
-
-      const section = h("section", { class: "journey", id: "about-problem" }, [
-        h("div", { class: "journey-blob journey-blob-1", "aria-hidden": "true" }),
-        h("div", { class: "journey-blob journey-blob-2", "aria-hidden": "true" }),
-        h("div", { class: "journey-grid-texture", "aria-hidden": "true" }),
-        h("div", { class: "journey-inner" }, [
-          h("div", { class: "journey-head reveal" }, [
-            h("span", { class: "tag mono" }, [j.tag]),
-            h("h2", {}, [j.heading.replace(j.accentWord, "").trim() + " ", h("span", { class: "journey-accent" }, [j.accentWord])]),
-            h("p", {}, [j.lead]),
-          ]),
-          h("div", { class: "journey-map" }, [svgRoute, ...nodes]),
-        ]),
-      ]);
-      mount("problem-mount", section);
+      mount("problem-mount", h("section", { class: "jy", id: "about-problem" }, [
+        h("div", { class: "jy-head reveal" }, [h("h2", {}, [j.heading]), h("p", {}, [j.lead])]),
+        h("ol", { class: "jy-rows" }, j.steps.map((step, i) => h("li", { class: "jy-step" }, [
+          h("div", { class: "jy-art", "aria-hidden": "true" }, [h("span", { class: "blob b" + (i + 1) }), h("span", { class: "bead d" + (i + 1) }), h("div", { class: "jy-obj" }, art[i]())]),
+          h("div", { class: "jy-text" }, [h("h3", {}, [step.title]), h("p", {}, [step.description]), i < j.steps.length - 1 ? squiggle("") : null]),
+        ]))),
+      ]));
     },
   };
 
@@ -461,10 +418,10 @@
   const SERVICE_PHOTOS = {
     "website-development": { file: "website-development", position: "center center" },
     "ecommerce": { file: "ecommerce-wide", position: "center center" },
-    "billing-software": { file: "billing-wide", position: "center center" },
-    "digital-marketing": { file: "digital-marketing-wide", position: "center center" },
-    "seo": { file: "seo-wide", position: "center center" },
-    "ai-promotional-videos": { file: "ai-video-wide", position: "center center" },
+    "billing-software": { file: "billing", position: "center center" },
+    "digital-marketing": { file: "digital-marketing", position: "center center" },
+    "seo": { file: "seo", position: "center center" },
+    "ai-promotional-videos": { file: "ai-video", position: "center center" },
   };
   function servicePhoto(slug) {
     const p = SERVICE_PHOTOS[slug];
@@ -478,42 +435,80 @@
     ]);
   }
 
+  // One small object per service, drawn in the same thin outline.
+  const phone = (inner) => '<rect x="66" y="6" width="116" height="228" rx="20" fill="#fff" stroke="#2c3550" stroke-width="3"/><g clip-path="url(#svcPhone)">' + inner + '</g>';
+  const SERVICE_OBJECTS = {
+    "website-development": '<rect x="4" y="44" width="232" height="162" rx="12" fill="#fff" stroke="#2c3550" stroke-width="3"/><circle cx="19" cy="57" r="3.4" fill="#f2998a"/><circle cx="31" cy="57" r="3.4" fill="#f3d9a0"/><circle cx="43" cy="57" r="3.4" fill="#a6dcc3"/><image href="assets/work/ecoconnex.webp" x="7" y="69" width="226" height="134" preserveAspectRatio="xMinYMin slice"/>',
+    "ecommerce": phone('<rect x="68" y="8" width="112" height="224" fill="#fff"/><rect x="82" y="30" width="56" height="8" rx="4" fill="#2c3550"/><rect x="82" y="48" width="84" height="40" rx="9" fill="#fbe6e0"/><path d="M108 76l4-18h24l4 18z" fill="#f2998a"/><path d="M117 58c0-10 14-10 14 0" fill="none" stroke="#2c3550" stroke-width="2"/><rect x="82" y="96" width="39" height="50" rx="9" fill="#e3f0fa"/><circle cx="101" cy="116" r="11" fill="none" stroke="#7fa9d6" stroke-width="5"/><rect x="127" y="96" width="39" height="50" rx="9" fill="#e4f5ec"/><path d="M137 126c0-8 4-20 10-20s10 12 10 20z" fill="#8ecdb0"/><rect x="82" y="154" width="84" height="34" rx="9" fill="#faf2de"/><rect x="92" y="164" width="38" height="6" rx="3" fill="#2c3550"/><rect x="92" y="175" width="24" height="5" rx="2.5" fill="#d9c79a"/><rect x="82" y="198" width="84" height="20" rx="10" fill="#2c3550"/><rect x="108" y="205" width="32" height="6" rx="3" fill="#fff"/>'),
+    "billing-software": '<path d="M52 12h118v206l-14-10-15 10-15-10-15 10-15-10-15 10-15-10-14 10z" fill="#fff" stroke="#2c3550" stroke-width="3" stroke-linejoin="round"/><rect x="70" y="34" width="50" height="9" rx="4.500" fill="#2c3550"/><circle cx="146" cy="39" r="11" fill="#f3d9a0"/><g fill="#d5dbe6"><rect x="70" y="66" width="46" height="6" rx="3"/><rect x="134" y="66" width="20" height="6" rx="3"/><rect x="70" y="84" width="38" height="6" rx="3"/><rect x="134" y="84" width="20" height="6" rx="3"/><rect x="70" y="102" width="50" height="6" rx="3"/><rect x="134" y="102" width="20" height="6" rx="3"/></g><path d="M70 124h84" stroke="#2c3550" stroke-width="2" stroke-dasharray="4 5"/><rect x="70" y="140" width="34" height="9" rx="4.500" fill="#2c3550"/><rect x="122" y="138" width="32" height="13" rx="6" fill="#a6dcc3"/><rect x="142" y="132" width="78" height="96" rx="12" fill="#c4ddf0" stroke="#2c3550" stroke-width="3"/><rect x="154" y="144" width="54" height="20" rx="5" fill="#fff"/><g fill="#2c3550"><circle cx="161" cy="180" r="5.500"/><circle cx="181" cy="180" r="5.500"/><circle cx="201" cy="180" r="5.500"/><circle cx="161" cy="199" r="5.500"/><circle cx="181" cy="199" r="5.500"/></g><rect x="195.500" y="193.500" width="11" height="24" rx="5.500" fill="#f2998a"/><circle cx="161" cy="216" r="4" fill="#2c3550"/><circle cx="181" cy="216" r="4" fill="#2c3550"/>',
+    "digital-marketing": '<path d="M52 98l104-50v132L52 134z" fill="#f5cdd4" stroke="#2c3550" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="94" width="36" height="44" rx="12" fill="#fff" stroke="#2c3550" stroke-width="3"/><path d="M64 140l12 50h24l-10-41" fill="#fff" stroke="#2c3550" stroke-width="3" stroke-linejoin="round"/><ellipse cx="156" cy="114" rx="15" ry="66" fill="#fff" stroke="#2c3550" stroke-width="3"/><path d="M188 114h26M184 82l22-14M184 146l22 14" stroke="#2c3550" stroke-width="3" stroke-linecap="round"/><circle cx="206" cy="38" r="20" fill="#f2998a"/><path d="M206 48c-14-9-10-18-4-18 3 0 4 3 4 3s1-3 4-3c6 0 10 9-4 18z" fill="#fff"/><circle cx="196" cy="198" r="15" fill="#f3d9a0"/><path d="M190 198l4.500 5 8-9" stroke="#2c3550" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    "seo": '<rect x="10" y="34" width="190" height="168" rx="14" fill="#fff" stroke="#2c3550" stroke-width="3"/><rect x="26" y="50" width="158" height="26" rx="13" fill="#eef2f7"/><circle cx="41" cy="62" r="5" fill="none" stroke="#2c3550" stroke-width="2.500"/><path d="M45 66l4 4" stroke="#2c3550" stroke-width="2.500" stroke-linecap="round"/><rect x="26" y="88" width="158" height="36" rx="9" fill="#def3ea"/><rect x="38" y="97" width="70" height="7" rx="3.500" fill="#2c3550"/><rect x="38" y="110" width="104" height="5" rx="2.500" fill="#a9d9c4"/><g fill="#dfe4ec"><rect x="38" y="138" width="56" height="7" rx="3.500"/><rect x="38" y="151" width="90" height="5" rx="2.500"/><rect x="38" y="170" width="62" height="7" rx="3.500"/><rect x="38" y="183" width="80" height="5" rx="2.500"/></g><path d="M196 178l28 32" stroke="#2c3550" stroke-width="13" stroke-linecap="round"/><circle cx="170" cy="146" r="38" fill="rgba(205,226,242,.6)" stroke="#2c3550" stroke-width="5"/><path d="M152 158l12-14 9 8 14-18" stroke="#f2998a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    "ai-promotional-videos": phone('<image href="assets/reels/face-fix.jpg" x="67" y="7" width="114" height="226" preserveAspectRatio="xMidYMid slice"/>') + '<circle cx="124" cy="196" r="20" fill="#f2998a" stroke="#2c3550" stroke-width="3"/><path d="M118 186.500v19l15-9.500z" fill="#fff"/>',
+  };
+  function serviceObject(slug) {
+    return h("svg", { class: "sv-obj", viewBox: "0 0 240 240", "aria-hidden": "true", focusable: "false", html: '<defs><clipPath id="svcPhone"><rect x="67.500" y="7.500" width="113" height="225" rx="18.500"/></clipPath></defs>' + SERVICE_OBJECTS[slug] });
+  }
+
+  // A sliding row of services; the card rises behind whichever is in focus.
   const ServicesComponent = {
     render() {
-      const arrowIcon = () => h("span", { class: "svc-arrow", "aria-hidden": "true" }, [
-        h("svg", { width: "15", height: "15", viewBox: "0 0 14 14", focusable: "false", html:
-          '<path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' }),
-      ]);
-
-      const section = h("section", { class: "services", id: "services" }, [
-        h("div", { class: "p-head reveal" }, [
-          h("span", { class: "tag mono" }, [C.services.tag]),
-          h("h2", {}, [C.services.heading]),
+      const items = C.services.items;
+      const cards = items.map((s) => h("li", { class: "sv-item" }, [
+        h("a", { class: "sv-link", href: "services/index.html?service=" + s.slug }, [
+          h("span", { class: "sv-card", "aria-hidden": "true" }),
+          h("h3", {}, [s.title]),
+          serviceObject(s.slug),
+          h("p", {}, [s.description]),
+          h("span", { class: "sv-more" }, ["Learn more"]),
         ]),
-        h("div", { class: "service-grid" }, C.services.items.map((s) =>
-          // Website Development is the large anchor card of the bento
-          // composition (see .service-card:nth-child(1) in style.css) —
-          // it's also the most common reason a business owner gets in
-          // touch, so the emphasis lines up with real content, not chance.
-          h("a", {
-            class: "service-card reveal" + (s.slug === "website-development" ? " is-featured" : ""),
-            href: "services/index.html?service=" + s.slug,
-          }, [
-            h("div", { class: "svc-visual" }, [servicePhoto(s.slug) || serviceVisualMockup(s.icon)]),
-            h("div", { class: "svc-top" }, [
-              h("span", { class: "svc-badge", "aria-hidden": "true" }, [serviceIcon(s.icon)]),
-              h("span", { class: "svc-num" }, [s.num]),
-            ]),
-            h("h3", {}, [s.title]),
-            h("p", {}, [s.description]),
-            h("span", { class: "svc-link" }, [
-              h("span", {}, ["Learn more"]),
-              arrowIcon(),
-            ]),
-          ])
-        )),
-      ]);
-      mount("services-mount", section);
+      ]));
+      const row = h("ul", { class: "sv-row" }, cards);
+      const show = (n) => cards.forEach((c, i) => c.classList.toggle("on", i === n));
+      cards.forEach((c, i) => { c.addEventListener("mouseenter", () => show(i)); c.addEventListener("focusin", () => show(i)); });
+      // eased slide, softer than the browser's own smooth scroll
+      let anim = 0;
+      const slide = (dir) => {
+        const from = row.scrollLeft, step = (cards[0].offsetWidth + 20) * 2;
+        const to = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, from + dir * step));
+        window.cancelAnimationFrame(anim);
+        row.style.scrollSnapType = "none";
+        let t0 = null;
+        const run = (now) => {
+          if (t0 === null) t0 = now;
+          const k = Math.min(1, (now - t0) / 1150), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          row.scrollLeft = from + (to - from) * e;
+          if (k < 1) anim = window.requestAnimationFrame(run); else row.style.scrollSnapType = "";
+        };
+        anim = window.requestAnimationFrame(run);
+      };
+      const arrow = (dir, label, d) => {
+        const b = h("button", { type: "button", "aria-label": label }, [h("svg", { viewBox: "0 0 24 24", width: "22", height: "22", "aria-hidden": "true", html: '<path d="' + d + '" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' })]);
+        b.addEventListener("click", () => slide(dir));
+        return b;
+      };
+      // touch: the card nearest the centre is the one in focus
+      let queued = false;
+      row.addEventListener("scroll", () => {
+        if (queued || window.matchMedia("(hover: hover)").matches && window.innerWidth > 980) return;
+        queued = true;
+        window.requestAnimationFrame(() => {
+          queued = false;
+          const mid = row.scrollLeft + row.clientWidth / 2;
+          let best = 0, gap = Infinity;
+          cards.forEach((c, i) => { const g = Math.abs(c.offsetLeft - row.offsetLeft + c.offsetWidth / 2 - mid); if (g < gap) { gap = g; best = i; } });
+          if (row.scrollLeft < 8) best = 0;
+          if (row.scrollLeft + row.clientWidth > row.scrollWidth - 8) best = cards.length - 1;
+          show(best);
+        });
+      }, { passive: true });
+      show(window.innerWidth > 980 ? 1 : 0);
+      mount("services-mount", h("section", { class: "services sv", id: "services" }, [
+        h("div", { class: "sv-head reveal" }, [
+          h("h2", {}, [C.services.heading]),
+          h("div", { class: "sv-nav" }, [arrow(-1, "Previous services", "M15 5l-7 7 7 7"), arrow(1, "More services", "M9 5l7 7-7 7")]),
+        ]),
+        row,
+      ]));
     },
   };
 
@@ -732,7 +727,7 @@
         body = h("div", { class: "work-empty reveal" }, [
           h("div", { class: "wmark" }, [
             h("svg", { width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", html:
-              '<path d="M12 2v20M2 12h20" stroke="#735DFF" stroke-width="1.6"/>' }),
+              '<path d="M12 2v20M2 12h20" stroke="#2c3550" stroke-width="1.6"/>' }),
           ]),
           h("h3", {}, [C.work.emptyState.title]),
           h("p", {}, [C.work.emptyState.description]),
@@ -782,7 +777,7 @@
         // output is native to short-form/social video, not a flat panel.
         h("div", { class: "av-reel", "aria-hidden": "true" }, [
           h("div", { class: "reel-fill" }, [
-            h("span", { class: "reel-play" }, [h("svg", { width: "10", height: "10", viewBox: "0 0 24 24", fill: "none", focusable: "false", html: '<path d="M6 4l14 8-14 8V4z" fill="#15152A"/>' })]),
+            h("span", { class: "reel-play" }, [h("svg", { width: "10", height: "10", viewBox: "0 0 24 24", fill: "none", focusable: "false", html: '<path d="M6 4l14 8-14 8V4z" fill="#0A0A0B"/>' })]),
           ]),
           h("div", { class: "reel-bar", style: "width:70%;" }), h("div", { class: "reel-bar", style: "width:45%;" }),
         ]),
@@ -964,15 +959,15 @@
 
       const details = h("div", { class: "contact-details reveal" }, [
         h("div", { class: "cdrow" }, [
-          icon('<path d="M20.5 3.5A11 11 0 003.7 17.4L3 21l3.7-1a11 11 0 0013.8-16.5z" stroke="#735DFF" stroke-width="1.6"/>'),
+          icon('<path d="M20.5 3.5A11 11 0 003.7 17.4L3 21l3.7-1a11 11 0 0013.8-16.5z" stroke="#2c3550" stroke-width="1.6"/>'),
           h("div", {}, [h("small", {}, ["WhatsApp"]), h("a", { href: whatsappLink(), target: "_blank", rel: "noopener" }, [C.contact.phoneDisplay])]),
         ]),
         h("div", { class: "cdrow" }, [
-          icon('<path d="M3 5c0 9 7 16 16 16l3-4-6-3-2 2c-2-1-4-3-5-5l2-2-3-6-4 1" stroke="#735DFF" stroke-width="1.6" stroke-linejoin="round"/>'),
+          icon('<path d="M3 5c0 9 7 16 16 16l3-4-6-3-2 2c-2-1-4-3-5-5l2-2-3-6-4 1" stroke="#2c3550" stroke-width="1.6" stroke-linejoin="round"/>'),
           h("div", {}, [h("small", {}, ["Phone"]), h("a", { href: "tel:" + C.contact.phoneE164 }, [C.contact.phoneDisplay])]),
         ]),
         h("div", { class: "cdrow" }, [
-          icon('<rect x="3" y="5" width="18" height="14" rx="2" stroke="#735DFF" stroke-width="1.6"/><path d="M3 7l9 6 9-6" stroke="#735DFF" stroke-width="1.6"/>'),
+          icon('<rect x="3" y="5" width="18" height="14" rx="2" stroke="#2c3550" stroke-width="1.6"/><path d="M3 7l9 6 9-6" stroke="#2c3550" stroke-width="1.6"/>'),
           h("div", {}, [h("small", {}, ["Email"]), h("a", { href: "mailto:" + C.contact.email }, [C.contact.email])]),
         ]),
       ]);
@@ -981,7 +976,7 @@
         ? h("ul", { class: "contact-reassure reveal" }, C.contactSection.reassurance.map((r) =>
             h("li", {}, [
               h("svg", { width: "15", height: "15", viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", focusable: "false",
-                html: '<path d="M4 12.5l5 5L20 6.5" stroke="#735DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' }),
+                html: '<path d="M4 12.5l5 5L20 6.5" stroke="#2c3550" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' }),
               r,
             ])
           ))
