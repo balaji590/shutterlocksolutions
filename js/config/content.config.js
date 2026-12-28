@@ -31,8 +31,9 @@ window.SITE_CONTENT = {
   },
 
   social: {
-    instagram: "https://www.instagram.com/shutterlocksolutions?igsh=ZHNnNGJtM3QxdXV4&utm_source=qr",
-    facebook: "https://www.facebook.com/share/1LfjorVTWR/?mibextid=wwXIfr",
+    instagram: "https://www.instagram.com/shutterlock.ai/",
+    facebook: "https://www.facebook.com/shutterlockai",
+    youtube: "https://www.youtube.com/@shutterlockai",
   },
 
   nav: [
@@ -246,8 +247,8 @@ window.SITE_CONTENT = {
     tag: "AI Promotional Videos",
     heading: "Make your brand move.",
     headingAccentWords: 1,
-    lead: "Scroll-stopping promotional videos created and edited with AI — built around your business, with a turnaround no studio can match.",
-    capabilities: ["AI-Generated Footage", "Editing & Pacing", "Platform-Ready Formats", "Fast Turnaround"],
+    lead: "Scroll-stopping promotional videos created and edited with AI — built around your business and ready in 1 to 2 days once we have your details.",
+    capabilities: ["AI-Generated Footage", "Editing & Pacing", "Platform-Ready Formats", "Ready in 1 to 2 days"],
     ctaLabel: "Create Your Video",
   },
 
@@ -764,7 +765,7 @@ window.SITE_CONTENT = {
       navLabel: "AI Promotional Videos",
       seo: {
         title: "AI Promotional Video Creation | ShutterLockSolutions",
-        description: "Get scroll-stopping promotional videos created and edited with AI for your business — fast turnaround, no studio required.",
+        description: "Get scroll-stopping promotional videos created and edited with AI for your business, ready in 1 to 2 days. No studio required.",
       },
       hero: {
         eyebrow: "AI Promotional Videos",
@@ -789,7 +790,7 @@ window.SITE_CONTENT = {
       solution: {
         tag: "Our Approach",
         heading: "AI-assisted video, shaped around your business.",
-        body: "We use AI video generation and editing tools to produce promotional videos for your products, services or brand — built around your actual business rather than a generic template, with a fast turnaround that doesn't need a studio or film crew.",
+        body: "We use AI video generation and editing tools to produce promotional videos for your products, services or brand — built around your actual business rather than a generic template, ready in 1 to 2 days once we have your details, with no studio or film crew.",
       },
       features: {
         tag: "What's Included",
@@ -798,7 +799,7 @@ window.SITE_CONTENT = {
           { num: "01", title: "AI-Generated Footage", description: "Promotional visuals created with AI tools, shaped around your products or services." },
           { num: "02", title: "Editing & Pacing", description: "Footage cut, paced and structured for attention on social and ads." },
           { num: "03", title: "Platform-Ready Formats", description: "Exported for the placements you need — reels, stories, ads, or web." },
-          { num: "04", title: "Fast Turnaround", description: "No studio booking or film crew — video production moves much faster." },
+          { num: "04", title: "Ready in 1 to 2 Days", description: "Counted from when we have all your details. No studio booking or film crew." },
         ],
       },
       benefits: {
@@ -815,7 +816,7 @@ window.SITE_CONTENT = {
       faqs: [
         { q: "Is the video fully AI-generated, or edited from my own footage?", a: "Both are possible — we can generate promotional footage with AI, edit footage you already have, or combine the two depending on what fits your business." },
         { q: "What is the video used for?", a: "Typically social media (reels/stories), paid ads, or a website — we shape the format and length around where it will be used." },
-        { q: "How long does a video take to produce?", a: "Turnaround is significantly faster than a traditional studio shoot; exact timing depends on length and complexity, which we can confirm after understanding your requirements." },
+        { q: "How long does a video take to produce?", a: "1 to 2 days, counted from when we have all your details." },
         { q: "Do I need to provide footage or a script?", a: "Not necessarily — we can work from a script or brief you provide, or help shape the concept together." },
       ],
       cta: {

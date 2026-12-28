@@ -107,6 +107,7 @@
       "description": C.brand.tagline,
       "email": C.contact.email,
       "telephone": C.contact.phoneE164,
+      "sameAs": [C.social.instagram, C.social.facebook, C.social.youtube],
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
