@@ -807,6 +807,7 @@
   const ReelsComponent = {
     render() {
       const r = C.reels;
+      if (!r) return;
       const preview = window.location.search.indexOf("preview=1") !== -1;
       const items = r.items.filter((i) => i.video || preview);
       if (!items.length) return;
@@ -825,6 +826,7 @@
   const PricingComponent = {
     render() {
       const p = C.pricing;
+      if (!p) return;
       mount("pricing-mount", h("section", { class: "pricing", id: "pricing" }, [
         h("div", { class: "vp-head reveal" }, [h("span", { class: "tag mono" }, [p.tag]), h("h2", {}, [p.heading]), h("p", {}, [p.lead])]),
         h("div", { class: "price-grid" }, p.plans.map((plan) => h("div", { class: "price-card reveal" + (plan.featured ? " featured" : "") }, [
