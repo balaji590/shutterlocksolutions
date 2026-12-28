@@ -815,7 +815,7 @@
         h("div", { class: "vp-head reveal" }, [h("span", { class: "tag mono" }, [r.tag]), h("h2", {}, [r.heading])]),
         h("div", { class: "reels-grid" }, items.map((i) => h("figure", { class: "reel-card reveal" }, [
           i.video
-            ? h("video", { src: i.video, controls: "controls", preload: "metadata", playsinline: "playsinline" })
+            ? h("video", { src: i.video, poster: i.poster, controls: "controls", preload: "none", playsinline: "playsinline" })
             : h("div", { class: "reel-empty" }, ["Your video here"]),
           h("figcaption", {}, [i.label]),
         ]))),

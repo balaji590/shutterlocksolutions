@@ -186,10 +186,8 @@ window.SITE_CONTENT = {
     tag: "Our Edits",
     heading: "Watch the work before you book.",
     items: [
-      { label: "Product Promo", video: "" },
-      { label: "Shop / Business Reel", video: "" },
-      { label: "Event Highlight", video: "" },
-      { label: "AI Promo Video", video: "" },
+      { label: "AI Promo Video", video: "assets/reels/muse-ads.mp4", poster: "assets/reels/muse-ads.jpg" },
+      { label: "Motion Graphics Reel", video: "assets/reels/map-recap.mp4", poster: "assets/reels/map-recap.jpg" },
     ],
   },
 
