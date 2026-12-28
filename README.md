@@ -14,7 +14,7 @@ the folder as-is to any static host.
 ├── css/
 │   └── style.css                  All styles, design tokens, responsive rules
 ├── assets/
-│   └── logo-mark.png              Brand logo
+│   └── logo-shutterlock.png              Brand logo
 └── js/
     ├── config/
     │   └── content.config.js      SINGLE SOURCE OF TRUTH for all content —
@@ -38,7 +38,7 @@ the folder as-is to any static host.
 | Add/edit a service               | `js/config/content.config.js` → `servicesDetail`|
 | Homepage copy (hero, FAQ, etc.)  | `js/config/content.config.js`                   |
 | Visual design / spacing / colors | `css/style.css`                                 |
-| Logo                             | `assets/logo-mark.png` + `content.config.js` → `brand.logoSrc` |
+| Logo                             | `assets/logo-shutterlock.png` + `content.config.js` → `brand.logoSrc` |
 
 No business content is hardcoded in HTML or component files — everything
 renders from `content.config.js` at runtime.

@@ -19,7 +19,7 @@ window.SITE_CONTENT = {
   brand: {
     name: "ShutterLockSolutions",
     tagline: "Digital solutions designed to help businesses grow.",
-    logoSrc: "assets/logo-mark.png", // relative to site root; components prefix with basePath when needed
+    logoSrc: "assets/logo-shutterlock.png", // relative to site root; components prefix with basePath when needed
   },
 
   contact: {
