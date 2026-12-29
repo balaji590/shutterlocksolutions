@@ -80,6 +80,7 @@
     invoice: '<rect x="5" y="2.5" width="14" height="19" rx="1.6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     megaphone: '<path d="M3 10v4a1.5 1.5 0 001.5 1.5H6l1 5h2l-1-5h1l9 4V6l-9 4H4.5A1.5 1.5 0 003 10z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M19 9.5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M19.5 19.5l-4.3-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    play: '<circle cx="11" cy="11" r="8.6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M9 7.4l6 3.6-6 3.6z" fill="currentColor"/>',
     video: '<rect x="2.5" y="5.5" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M16.5 10l5-3v10l-5-3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/>',
   };
   function serviceIcon(key, cls) {
@@ -163,7 +164,19 @@
       const menu = document.getElementById("mobileMenu");
       const closeBtn = document.getElementById("closeMenu");
 
-      const onScroll = () => header.classList.toggle("solid", window.scrollY > 30);
+      // Which menu item matches the section under the pill.
+      const links = Array.prototype.slice.call(header.querySelectorAll(".desknav a[href^='#']"));
+      const mark = () => {
+        let best = null;
+        links.forEach((a) => {
+          const t = document.getElementById(a.getAttribute("href").slice(1));
+          if (!t) return;
+          const r = t.getBoundingClientRect(), line = window.innerHeight * 0.4;
+          if (r.top <= line && r.bottom > line) best = a;
+        });
+        links.forEach((a) => { if (a === best) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      };
+      const onScroll = () => { header.classList.toggle("solid", window.scrollY > 30); mark(); };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
 
@@ -207,30 +220,14 @@
         h("div", { class: "hero-services-inline" }, C.services.items.map((s) => h("span", {}, [s.title]))),
       ]);
 
-      // Website we built plus two sample reels: the two things we deliver.
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const phone = (key, extra) => {
-        const v = h("video", { src: "assets/reels/" + key + ".mp4", poster: "assets/reels/" + key + ".jpg", loop: "", playsinline: "", preload: "metadata", "aria-label": "Sample AI video made by us" });
-        v.muted = true;
-        if (!reduceMotion) { v.autoplay = true; }
-        return h("div", { class: "hc-phone " + extra }, [v]);
-      };
-      const visual = h("div", { class: "hero-visual reveal in", id: "hero-visual" }, [
-        h("div", { class: "hero-glow" }),
-        h("div", { class: "hero-blob", "aria-hidden": "true" }),
-        h("div", { class: "hc" }, [
-          h("figure", { class: "hc-win" }, [
-            h("div", { class: "hc-bar" }, [h("i"), h("i"), h("i"), h("span", {}, ["ecoconnex.in"])]),
-            h("img", { src: "assets/work/ecoconnex.webp", alt: "Eco Connex online store, a website built by us", width: "1280", height: "800", fetchpriority: "high" }),
-          ]),
-          phone("widget", "hc-right"),
-          squiggle("hero-sq"),
-        ]),
-      ]);
+      // Our own work, floating on an arc around the headline.
+      const orbit = h("div", { class: "orbit", "aria-hidden": "true" }, C.hero.orbit.map((o) =>
+        h("a", { class: "orb-card" + (o.wide ? " wide" : ""), href: "#work", tabindex: "-1", "data-tab": o.tab, draggable: "false" }, [
+          h("img", { src: "assets/work/orbit/" + o.img + ".webp", alt: "", draggable: "false" }),
+        ])
+      ));
 
-      const section = h("section", { class: "hero", id: "top" }, [
-        h("div", { class: "hero-art", "aria-hidden": "true" }, [h("span", { class: "orb" }), h("span", { class: "ring" }), h("span", { class: "pt p1" }), h("span", { class: "pt p2" }), h("span", { class: "pt p3" })]), copy, visual,
-      ]);
+      const section = h("section", { class: "hero hx", id: "top" }, [orbit, copy]);
       mount("hero-mount", section);
     },
     bind() {
@@ -260,20 +257,45 @@
         return [original].concat(C.services.items.map((s) => s.title));
       }
 
-      // Subtle mouse-parallax tilt on the hero visual — desktop pointer only.
-      const heroSection = document.querySelector(".hero");
-      const visualEl = document.getElementById("hero-visual");
-      if (heroSection && visualEl && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        heroSection.addEventListener("mousemove", (e) => {
-          const rect = heroSection.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          visualEl.style.transform = "rotateY(" + (x * 5) + "deg) rotateX(" + (y * -5) + "deg)";
-        });
-        heroSection.addEventListener("mouseleave", () => {
-          visualEl.style.transform = "rotateY(0deg) rotateX(0deg)";
-        });
-      }
+      // Cards travel slowly along an ellipse whose lower half sits below the
+      // fold: they rise on one side, pass over the headline and set on the other.
+      const hero = document.querySelector(".hero.hx");
+      const cards = Array.prototype.slice.call(hero.querySelectorAll(".orb-card"));
+      cards.forEach((c) => c.addEventListener("click", () => window.dispatchEvent(new CustomEvent("work-tab", { detail: c.dataset.tab }))));
+      let W = 0, H = 0, small = false;
+      const measure = () => { W = hero.clientWidth; H = hero.clientHeight; small = W < 981; };
+      measure();
+      window.addEventListener("resize", measure);
+      const born = performance.now();
+      let spin = 0, last = born, speed = 1, over = false, lastY = window.scrollY;
+      hero.querySelector(".orbit").addEventListener("pointerover", (e) => { over = e.pointerType === "mouse" && !!e.target.closest(".orb-card"); });
+      hero.querySelector(".orbit").addEventListener("pointerout", () => { over = false; });
+      const place = (now) => {
+        const dt = Math.min(60, now - last); last = now;
+        const y = window.scrollY, dy = y - lastY; lastY = y;
+        if (y < H) {
+          speed += ((over ? 0 : 1) - speed) * 0.06;
+          spin += dt * 0.000085 * speed + Math.max(-60, Math.min(60, dy)) * 0.0005;
+          const open = reduceMotion ? 1 : 1 - Math.pow(1 - Math.min(1, (now - born) / 1900), 4);
+          const rx = (small ? W * 0.56 : Math.min(W * 0.455, 860)) * (0.35 + 0.65 * open);
+          const cy = small ? 330 : H * 0.96;
+          const ry = (small ? 176 : cy - 178) * (0.35 + 0.65 * open);
+          cards.forEach((c, i) => {
+            const t = spin + (i / cards.length) * Math.PI * 2;
+            const s = Math.sin(t), x = Math.cos(t);
+            const show = Math.max(0, Math.min(1, (s - 0.02) * 4)) * open;
+            const far = Math.max(0, Math.min(1, 1 - s * 1.9));
+            c.style.transform = "translate(-50%,-50%) translate(" + (W / 2 - x * rx).toFixed(1) + "px," + (cy - (s > 0 ? Math.pow(s, 0.68) : s) * ry).toFixed(1) + "px) rotate(" + (-x * 13).toFixed(2) + "deg) scale(" + (1 - far * 0.16).toFixed(3) + ")";
+            c.style.opacity = show.toFixed(3);
+            c.style.visibility = show ? "visible" : "hidden";
+            const b = Math.round(far * 8) / 2;
+            if (c._b !== b) { c._b = b; c.style.filter = b ? "blur(" + b + "px)" : "none"; }
+          });
+        }
+        if (!reduceMotion) requestAnimationFrame(place);
+      };
+      place(born);
+      if (reduceMotion) window.addEventListener("resize", () => place(performance.now()));
     },
   };
 
@@ -736,14 +758,71 @@
         ]);
       }
 
-      const section = h("section", { class: "work", id: "work" }, [
+      const reelPanel = (t) => h("div", { class: "wt-reels" }, [
+        h("div", { class: "reels-grid" }, C.reels.items.filter((i) => i.group === t.key).map((i) => h("figure", { class: "reel-card" }, [
+          h("video", { src: i.video, poster: i.poster, controls: "controls", preload: "none", playsinline: "playsinline", "aria-label": i.label }),
+          h("figcaption", {}, [i.label]),
+        ]))),
+        h("div", { class: "wt-side" }, [
+          h("h3", {}, [C.reels.heading]),
+          h("a", { class: "btn-primary", href: t.cta.href }, [t.cta.label + " →"]),
+        ]),
+      ]);
+      const tabs = C.work.tabs;
+      const section = h("section", { class: "work wt", id: "work" }, [
         h("div", { class: "p-head reveal" }, [
           h("span", { class: "tag mono" }, [C.work.tag]),
           h("h2", {}, [C.work.heading]),
         ]),
-        body,
+        h("div", { class: "wt-tabs", role: "tablist", "aria-label": C.work.tag }, [h("span", { class: "wt-ink", "aria-hidden": "true" })].concat(tabs.map((t, i) =>
+          h("button", { type: "button", role: "tab", id: "wt-" + t.key, "aria-controls": "wp-" + t.key, "aria-selected": String(!i), tabindex: i ? "-1" : "0", "data-key": t.key }, [serviceIcon(t.icon), t.label])
+        ))),
+        h("div", { class: "wt-stage reveal" }, tabs.map((t, i) =>
+          h("div", { class: "wt-panel" + (i ? "" : " on"), role: "tabpanel", id: "wp-" + t.key, "aria-labelledby": "wt-" + t.key }, [t.key === "site" ? body : reelPanel(t)])
+        )),
       ]);
       mount("work-mount", section);
+    },
+    bind() {
+      const btns = Array.prototype.slice.call(document.querySelectorAll(".wt-tabs button"));
+      const ink = document.querySelector(".wt-ink");
+      if (!btns.length) return;
+      const moveInk = () => {
+        const b = btns.find((x) => x.getAttribute("aria-selected") === "true");
+        ink.style.width = b.offsetWidth + "px";
+        ink.style.transform = "translateX(" + b.offsetLeft + "px)";
+      };
+      // The frame takes the height of the open panel.
+      const stage = document.querySelector(".wt-stage");
+      const fit = () => { stage.style.height = stage.querySelector(".wt-panel.on").offsetHeight + "px"; };
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(fit);
+        stage.querySelectorAll(".wt-panel").forEach((n) => ro.observe(n));
+      }
+      const select = (key, focus) => {
+        btns.forEach((b) => {
+          const on = b.dataset.key === key;
+          b.setAttribute("aria-selected", String(on));
+          b.tabIndex = on ? 0 : -1;
+          if (on && focus) b.focus();
+          const panel = document.getElementById("wp-" + b.dataset.key);
+          panel.classList.toggle("on", on);
+          if (!on) panel.querySelectorAll("video").forEach((v) => v.pause());
+        });
+        moveInk();
+        fit();
+      };
+      btns.forEach((b, i) => {
+        b.addEventListener("click", () => select(b.dataset.key));
+        b.addEventListener("keydown", (e) => {
+          const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (d) { e.preventDefault(); select(btns[(i + d + btns.length) % btns.length].dataset.key, true); }
+        });
+      });
+      window.addEventListener("work-tab", (e) => select(e.detail));
+      window.addEventListener("resize", moveInk);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
+      moveInk();
     },
   };
 
@@ -800,24 +879,6 @@
     },
   };
 
-  const ReelsComponent = {
-    render() {
-      const r = C.reels;
-      if (!r) return;
-      const preview = window.location.search.indexOf("preview=1") !== -1;
-      const items = r.items.filter((i) => i.video || preview);
-      if (!items.length) return;
-      mount("reels-mount", h("section", { class: "reels", id: "reels" }, [
-        h("div", { class: "vp-head reveal" }, [h("span", { class: "tag mono" }, [r.tag]), h("h2", {}, [r.heading])]),
-        h("div", { class: "reels-grid" }, items.map((i) => h("figure", { class: "reel-card reveal" }, [
-          i.video
-            ? h("video", { src: i.video, poster: i.poster, controls: "controls", preload: "none", playsinline: "playsinline" })
-            : h("div", { class: "reel-empty" }, ["Your video here"]),
-          h("figcaption", {}, [i.label]),
-        ]))),
-      ]));
-    },
-  };
 
   const PricingComponent = {
     render() {
@@ -1302,7 +1363,7 @@
       // Hero -> Trust strip -> Journey -> Services -> Quiz -> Why ->
       // Portfolio -> Process -> Benefits -> FAQ -> CTA -> Contact -> Footer
       HeaderComponent, HeroComponent, ValueStripComponent, JourneyComponent,
-      ServicesComponent, QuizComponent, WhyComponent, WorkComponent, ReelsComponent, AiVideoComponent, PricingComponent, ProcessComponent,
+      ServicesComponent, QuizComponent, WhyComponent, WorkComponent, AiVideoComponent, PricingComponent, ProcessComponent,
       TransformComponent, FaqComponent, CtaComponent, ContactComponent, FooterComponent,
       QuickEnquiryComponent,
     ],

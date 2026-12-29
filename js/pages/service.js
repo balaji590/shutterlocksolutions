@@ -69,6 +69,7 @@
 
       window.ServicePage.render(service);
       window.ServicePage.bind();
+      window.SLSShared.HeaderComponent.bind();
     },
   };
 })(window, document);

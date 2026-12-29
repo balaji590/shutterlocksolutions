@@ -52,6 +52,13 @@ window.SITE_CONTENT = {
     lead: "From websites and e-commerce to billing software, digital marketing, SEO, video editing and AI-powered videos — we build digital solutions that help businesses grow.",
     ctaPrimary: { label: "Start Your Project", href: "#contact" },
     ctaSecondary: { label: "Explore Our Services", href: "#services" },
+    // Work that floats around the headline. `tab` is the Our Work tab it opens.
+    orbit: [
+      { img: "eco", tab: "site", wide: true }, { img: "muse", tab: "ai" }, { img: "plugins", tab: "edit" },
+      { img: "home", tab: "site" }, { img: "widget", tab: "ai" }, { img: "map", tab: "edit" },
+      { img: "ecoad", tab: "ai" }, { img: "products", tab: "site" }, { img: "tips", tab: "edit" },
+      { img: "face", tab: "ai" }, { img: "promo", tab: "ai" },
+    ],
   },
 
   valueStrip: {
@@ -186,17 +193,24 @@ window.SITE_CONTENT = {
     tag: "Our Edits",
     heading: "Watch the work before you book.",
     items: [
-      { label: "Talking Head Reel", video: "assets/reels/plugins.mp4", poster: "assets/reels/plugins.jpg" },
-      { label: "Tutorial Reel", video: "assets/reels/pr-tips.mp4", poster: "assets/reels/pr-tips.jpg" },
-      { label: "AI Promo Video", video: "assets/reels/muse-ads.mp4", poster: "assets/reels/muse-ads.jpg" },
-      { label: "Motion Graphics Reel", video: "assets/reels/map-recap.mp4", poster: "assets/reels/map-recap.jpg" },
-      { label: "AI Phone Explainer", video: "assets/reels/widget.mp4", poster: "assets/reels/widget.jpg" },
-      { label: "AI Character Explainer", video: "assets/reels/face-fix.mp4", poster: "assets/reels/face-fix.jpg" },
+      { group: "edit", label: "Talking Head Reel", video: "assets/reels/plugins.mp4", poster: "assets/reels/plugins.jpg" },
+      { group: "edit", label: "Tutorial Reel", video: "assets/reels/pr-tips.mp4", poster: "assets/reels/pr-tips.jpg" },
+      { group: "ai", label: "AI Promo Video", video: "assets/reels/muse-ads.mp4", poster: "assets/reels/muse-ads.jpg" },
+      { group: "edit", label: "Motion Graphics Reel", video: "assets/reels/map-recap.mp4", poster: "assets/reels/map-recap.jpg" },
+      { group: "ai", label: "AI Phone Explainer", video: "assets/reels/widget.mp4", poster: "assets/reels/widget.jpg" },
+      { group: "ai", label: "AI Character Explainer", video: "assets/reels/face-fix.mp4", poster: "assets/reels/face-fix.jpg" },
     ],
   },
 
   work: {
     tag: "Our Work",
+    // Tabs above the preview. "site" shows the project below; the other two
+    // show the reels with the matching `group`.
+    tabs: [
+      { key: "site", label: "Websites", icon: "website" },
+      { key: "ai", label: "AI Videos", icon: "video", cta: { label: "See AI Videos", href: "ai-video/" } },
+      { key: "edit", label: "Video Editing", icon: "play", cta: { label: "Start Your Project", href: "#contact" } },
+    ],
     heading: "Built for real business goals.",
     emptyState: {
       title: "Our Work Is Growing",
