@@ -91,3 +91,5 @@ footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwee
   .stick .btn{width:100%;min-height:54px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

@@ -145,7 +145,7 @@
     // have no FAQ content at all.
     const pageType = document.body.getAttribute("data-page");
     let faqItems = null;
-    if (pageType !== "service" && pageType !== "legal" && pageType !== "notfound"
+    if (pageType !== "service" && pageType !== "legal" && pageType !== "notfound" && pageType !== "designs"
       && C.faq && C.faq.items && C.faq.items.length) {
       faqItems = C.faq.items;
     } else if (pageType === "service") {
@@ -189,6 +189,12 @@
         return;
       }
       window.ServicePageBoot.boot();
+    } else if (pageType === "designs") {
+      if (!window.DesignsPageBoot) {
+        console.error("ShutterLockSolutions: designs page scripts failed to load.");
+        return;
+      }
+      window.DesignsPageBoot.boot();
     } else if (pageType === "legal") {
       if (!window.LegalPageBoot) {
         console.error("ShutterLockSolutions: legal page scripts failed to load.");

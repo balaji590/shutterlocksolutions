@@ -19,6 +19,7 @@
   "use strict";
 
   const C = window.SITE_CONTENT;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------------------------------------------------------------
    * Small DOM helpers (framework-free, works in every modern browser)
@@ -231,7 +232,6 @@
       mount("hero-mount", section);
     },
     bind() {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       // Accent word rotator — cycles through the real service list from
       // content.config.js. No invented copy: first frame is always the
@@ -463,6 +463,7 @@
   const SERVICE_OBJECTS = {
     "website-development": '<rect x="4" y="44" width="232" height="162" rx="12" fill="#fff" stroke="#12302c" stroke-width="3"/><circle cx="19" cy="57" r="3.4" fill="#f2998a"/><circle cx="31" cy="57" r="3.4" fill="#f3d9a0"/><circle cx="43" cy="57" r="3.4" fill="#a6dcc3"/><image href="assets/work/ecoconnex.webp" x="7" y="69" width="226" height="134" preserveAspectRatio="xMinYMin slice"/>',
     "ecommerce": phone('<rect x="68" y="8" width="112" height="224" fill="#fff"/><rect x="82" y="30" width="56" height="8" rx="4" fill="#12302c"/><rect x="82" y="48" width="84" height="40" rx="9" fill="#fbe6e0"/><path d="M108 76l4-18h24l4 18z" fill="#f2998a"/><path d="M117 58c0-10 14-10 14 0" fill="none" stroke="#12302c" stroke-width="2"/><rect x="82" y="96" width="39" height="50" rx="9" fill="#e3f0fa"/><circle cx="101" cy="116" r="11" fill="none" stroke="#7fa9d6" stroke-width="5"/><rect x="127" y="96" width="39" height="50" rx="9" fill="#e4f5ec"/><path d="M137 126c0-8 4-20 10-20s10 12 10 20z" fill="#8ecdb0"/><rect x="82" y="154" width="84" height="34" rx="9" fill="#faf2de"/><rect x="92" y="164" width="38" height="6" rx="3" fill="#12302c"/><rect x="92" y="175" width="24" height="5" rx="2.5" fill="#d9c79a"/><rect x="82" y="198" width="84" height="20" rx="10" fill="#12302c"/><rect x="108" y="205" width="32" height="6" rx="3" fill="#fff"/>'),
+    "app-development": phone('<rect x="68" y="8" width="112" height="224" fill="#12403c"/><rect x="82" y="30" width="58" height="9" rx="4.500" fill="#fff"/><circle cx="124" cy="92" r="36" fill="none" stroke="#2f6b63" stroke-width="10"/><path d="M124 56a36 36 0 1 1-34 48" fill="none" stroke="#f2c14e" stroke-width="10" stroke-linecap="round"/><rect x="80" y="146" width="88" height="20" rx="8" fill="#1e5a53"/><rect x="80" y="172" width="88" height="20" rx="8" fill="#1e5a53"/><rect x="80" y="200" width="88" height="20" rx="10" fill="#f2c14e"/>'),
     "billing-software": '<path d="M52 12h118v206l-14-10-15 10-15-10-15 10-15-10-15 10-15-10-14 10z" fill="#fff" stroke="#12302c" stroke-width="3" stroke-linejoin="round"/><rect x="70" y="34" width="50" height="9" rx="4.500" fill="#12302c"/><circle cx="146" cy="39" r="11" fill="#f3d9a0"/><g fill="#d5dbe6"><rect x="70" y="66" width="46" height="6" rx="3"/><rect x="134" y="66" width="20" height="6" rx="3"/><rect x="70" y="84" width="38" height="6" rx="3"/><rect x="134" y="84" width="20" height="6" rx="3"/><rect x="70" y="102" width="50" height="6" rx="3"/><rect x="134" y="102" width="20" height="6" rx="3"/></g><path d="M70 124h84" stroke="#12302c" stroke-width="2" stroke-dasharray="4 5"/><rect x="70" y="140" width="34" height="9" rx="4.500" fill="#12302c"/><rect x="122" y="138" width="32" height="13" rx="6" fill="#a6dcc3"/><rect x="142" y="132" width="78" height="96" rx="12" fill="#c4ddf0" stroke="#12302c" stroke-width="3"/><rect x="154" y="144" width="54" height="20" rx="5" fill="#fff"/><g fill="#12302c"><circle cx="161" cy="180" r="5.500"/><circle cx="181" cy="180" r="5.500"/><circle cx="201" cy="180" r="5.500"/><circle cx="161" cy="199" r="5.500"/><circle cx="181" cy="199" r="5.500"/></g><rect x="195.500" y="193.500" width="11" height="24" rx="5.500" fill="#f2998a"/><circle cx="161" cy="216" r="4" fill="#12302c"/><circle cx="181" cy="216" r="4" fill="#12302c"/>',
     "digital-marketing": '<path d="M52 98l104-50v132L52 134z" fill="#f5cdd4" stroke="#12302c" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="94" width="36" height="44" rx="12" fill="#fff" stroke="#12302c" stroke-width="3"/><path d="M64 140l12 50h24l-10-41" fill="#fff" stroke="#12302c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="156" cy="114" rx="15" ry="66" fill="#fff" stroke="#12302c" stroke-width="3"/><path d="M188 114h26M184 82l22-14M184 146l22 14" stroke="#12302c" stroke-width="3" stroke-linecap="round"/><circle cx="206" cy="38" r="20" fill="#f2998a"/><path d="M206 48c-14-9-10-18-4-18 3 0 4 3 4 3s1-3 4-3c6 0 10 9-4 18z" fill="#fff"/><circle cx="196" cy="198" r="15" fill="#f3d9a0"/><path d="M190 198l4.500 5 8-9" stroke="#12302c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
     "seo": '<rect x="10" y="34" width="190" height="168" rx="14" fill="#fff" stroke="#12302c" stroke-width="3"/><rect x="26" y="50" width="158" height="26" rx="13" fill="#eef2f7"/><circle cx="41" cy="62" r="5" fill="none" stroke="#12302c" stroke-width="2.500"/><path d="M45 66l4 4" stroke="#12302c" stroke-width="2.500" stroke-linecap="round"/><rect x="26" y="88" width="158" height="36" rx="9" fill="#def3ea"/><rect x="38" y="97" width="70" height="7" rx="3.500" fill="#12302c"/><rect x="38" y="110" width="104" height="5" rx="2.500" fill="#a9d9c4"/><g fill="#dfe4ec"><rect x="38" y="138" width="56" height="7" rx="3.500"/><rect x="38" y="151" width="90" height="5" rx="2.500"/><rect x="38" y="170" width="62" height="7" rx="3.500"/><rect x="38" y="183" width="80" height="5" rx="2.500"/></g><path d="M196 178l28 32" stroke="#12302c" stroke-width="13" stroke-linecap="round"/><circle cx="170" cy="146" r="38" fill="rgba(205,226,242,.6)" stroke="#12302c" stroke-width="5"/><path d="M152 158l12-14 9 8 14-18" stroke="#f2998a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -610,7 +611,7 @@
       const section = h("section", { class: "why", id: "why" }, [
         h("div", { class: "p-head reveal" }, [
           h("span", { class: "tag mono" }, [C.why.tag]),
-          h("h2", {}, [C.why.heading]),
+          h("h2", { class: "lit" }, C.why.heading.split(" ").reduce((a, w) => a.concat(h("span", {}, [w]), " "), [])),
         ]),
         h("div", { class: "why-grid" }, C.why.items.map((w) =>
           h("div", { class: "why-card reveal" }, [
@@ -621,6 +622,23 @@
         )),
       ]);
       mount("why-mount", section);
+    },
+    bind() {
+      // Words light up as the heading travels up the screen.
+      const el = document.querySelector(".why .lit");
+      if (!el || reduceMotion) return;
+      const words = el.querySelectorAll("span");
+      let queued = false;
+      const paint = () => {
+        queued = false;
+        const r = el.getBoundingClientRect(), vh = window.innerHeight;
+        const p = (vh * 0.88 - r.top) / (vh * 0.42 + r.height * 0.5);
+        words.forEach((w, i) => { w.style.opacity = Math.max(0.2, Math.min(1, 0.2 + (p * (words.length + 3) - i) * 0.4)).toFixed(2); });
+      };
+      const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+      window.addEventListener("scroll", ask, { passive: true });
+      window.addEventListener("resize", ask);
+      paint();
     },
   };
 
@@ -673,7 +691,9 @@
               h("div", { class: "browser-dots" }, [h("span", {}), h("span", {}), h("span", {})]),
               h("div", { class: "browser-url" }, [p.previewUrl || ""]),
             ]),
-            p.previewImage
+            p.tour
+              ? h("div", { class: "tour" }, [h("img", { src: p.tour.desktop, alt: p.previewImageAlt || p.title, loading: "lazy", width: "1120", height: "3264" })])
+              : p.previewImage
               ? h("img", { class: "cs-screenshot", src: p.previewImage, alt: p.previewImageAlt || (p.title + " website screenshot"), loading: "lazy", width: "1400", height: "637" })
               : h("div", { class: "cs-screen", "aria-hidden": "true" }, [
                   h("div", { class: "cs-shop-head" }, [
@@ -693,6 +713,13 @@
                   ]),
                 ]),
           ]),
+          p.tour ? h("div", { class: "tour-phone" }, [h("div", { class: "tour" }, [h("img", { src: p.tour.phone, alt: p.title + " on a phone", loading: "lazy", width: "460", height: "5001" })])]) : null,
+          p.tour ? h("div", { class: "tour-switch", role: "group", "aria-label": "Preview size" }, ["Desktop", "Phone"].map((n, k) =>
+            h("button", { type: "button", "aria-pressed": String(!k), onclick: (e) => {
+              const box = e.currentTarget.closest(".cs-visual");
+              box.classList.toggle("phone", !!k);
+              e.currentTarget.parentNode.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
+            } }, [n]))) : null,
         ]);
 
       const buildCaseStudy = (p) =>
@@ -717,6 +744,7 @@
                   (p.ctaLabel || "View Project") + " →",
                 ])
               : null,
+            h("a", { class: "cs-more", href: "designs/" }, ["See more website designs"]),
           ]),
         ]);
 
@@ -823,6 +851,17 @@
         });
       });
       window.addEventListener("work-tab", (e) => select(e.detail));
+      // On desktop the play button follows the mouse inside each reel.
+      if (!reduceMotion && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+        document.querySelectorAll(".reel-open").forEach((card) => {
+          const play = card.querySelector(".reel-play");
+          card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            play.style.translate = (e.clientX - r.left - r.width / 2).toFixed(0) + "px " + (e.clientY - r.top - r.height / 2).toFixed(0) + "px";
+          });
+          card.addEventListener("pointerleave", () => { play.style.translate = "0 0"; });
+        });
+      }
       window.addEventListener("resize", moveInk);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
       moveInk();
@@ -1342,7 +1381,11 @@
           ]),
         ]),
       ]);
+      footer.appendChild(h("div", { class: "foot-mark", "aria-hidden": "true" }, [h("span", {}, [C.brand.name])]));
       mount("footer-mount", footer);
+      const mark = footer.querySelector(".foot-mark");
+      if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { mark.classList.add("in"); o.disconnect(); } }), { threshold: 0.35 }).observe(mark);
+      else mark.classList.add("in");
 
       const waFloat = h("a", { class: "wa-float", href: whatsappLink(), target: "_blank", rel: "noopener", "aria-label": "Chat on WhatsApp" }, [
         h("svg", { width: "18", height: "18", viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", focusable: "false", html: '<path d="M20.5 3.5A11 11 0 003.7 17.4L3 21l3.7-1a11 11 0 0013.8-16.5z" stroke="#fff" stroke-width="1.8"/>' }),
@@ -1411,6 +1454,8 @@
 
       let lastFocused = null;
       let busy = false;
+      // On the designs page every design has its own WhatsApp button, so no pop-up.
+      const browsing = document.body.dataset.page === "designs";
       document.addEventListener("input", () => { busy = true; }, { once: true });
       function open() {
         lastFocused = document.activeElement;
@@ -1441,7 +1486,7 @@
           setTimeout(() => {
             // Never interrupt someone who is already filling something in or
             // watching a reel.
-            if (busy || document.querySelector("dialog[open]")) return;
+            if (busy || browsing || document.querySelector("dialog[open]")) return;
             if (!panel.classList.contains("open")) open();
             try { sessionStorage.setItem(AUTO_OPEN_KEY, "1"); } catch (err) {}
           }, 30000);
@@ -1449,7 +1494,7 @@
       } catch (err) {
         // sessionStorage unavailable (e.g. strict privacy mode) — fall back
         // to a one-time auto-open for this page load only.
-        setTimeout(() => { if (!busy && !panel.classList.contains("open")) open(); }, 30000);
+        setTimeout(() => { if (!busy && !browsing && !panel.classList.contains("open")) open(); }, 30000);
       }
 
       const form = panel.querySelector(".qe-form");

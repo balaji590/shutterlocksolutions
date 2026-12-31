@@ -40,6 +40,7 @@ window.SITE_CONTENT = {
     { label: "Services", href: "#services" },
     { label: "How We Work", href: "#process" },
     { label: "Our Work", href: "#work" },
+    { label: "Designs", href: "/designs/" },
     { label: "About", href: "#why" },
     { label: "FAQ", href: "#faq" },
     { label: "Contact", href: "#contact" },
@@ -49,7 +50,7 @@ window.SITE_CONTENT = {
     eyebrow: "Digital Solutions For Growing Businesses",
     headline: "Your business deserves a stronger digital presence.",
     headlineAccentWords: 2, // number of trailing words (from headline) to highlight in accent color
-    lead: "From websites and e-commerce to billing software, digital marketing, SEO, video editing and AI-powered videos — we build digital solutions that help businesses grow.",
+    lead: "From websites, online stores and mobile apps to billing software, digital marketing, SEO, video editing and AI-powered videos — we build digital solutions that help businesses grow.",
     ctaPrimary: { label: "Start Your Project", href: "#contact" },
     ctaSecondary: { label: "Explore Our Services", href: "#services" },
     // Work that floats around the headline. `tab` is the Our Work tab it opens.
@@ -107,27 +108,34 @@ window.SITE_CONTENT = {
       },
       {
         num: "03",
+        title: "App Development",
+        description: "Android and iPhone apps for orders, bookings, billing and your team.",
+        slug: "app-development",
+        icon: "code",
+      },
+      {
+        num: "04",
         title: "Billing Software",
         description: "Practical software that simplifies billing and business operations.",
         slug: "billing-software",
         icon: "invoice",
       },
       {
-        num: "04",
+        num: "05",
         title: "Digital Marketing",
         description: "Reach the right audience and build a stronger digital presence.",
         slug: "digital-marketing",
         icon: "megaphone",
       },
       {
-        num: "05",
+        num: "06",
         title: "SEO",
         description: "Improve discoverability so customers find your business online.",
         slug: "seo",
         icon: "search",
       },
       {
-        num: "06",
+        num: "07",
         title: "AI Promotional Videos",
         description: "Scroll-stopping promotional videos created and edited with AI, built for your business.",
         slug: "ai-promotional-videos",
@@ -148,6 +156,7 @@ window.SITE_CONTENT = {
       options: [
         { label: "I don't have a website yet", result: "website-development" },
         { label: "I want to sell products online", result: "ecommerce" },
+        { label: "I want an app for my customers or my team", result: "app-development" },
         { label: "I need to simplify billing or operations", result: "billing-software" },
         { label: "I want to promote my business with video", result: "ai-promotional-videos" },
         { label: "I have a website but not enough customers", next: "step2" },
@@ -202,12 +211,68 @@ window.SITE_CONTENT = {
     ],
   },
 
+  // designs/ page. Images live in assets/designs/<img>.webp (1200px wide).
+  designs: {
+    heading: "See it before we build it.",
+    lead: "Websites and mobile apps, designed first. You pick the look and ask for changes, then we build it.",
+    note: "These are design concepts. The names, prices, ratings and numbers inside them are samples.",
+    groups: [["all", "All designs"], ["shops", "Shops"], ["food", "Food"], ["services", "Services and stays"], ["apps", "Mobile apps"]],
+    // `bg` and `fg` colour the gallery tile.
+    projects: [
+      { key: "jewels", group: "shops", title: "Fine jewellery", kind: "Jewellery store", bg: "#1d3470", fg: "#f4ead6", text: "A close-up of the ring fills the first screen, then the collection and an old gold exchange.", views: [{ label: "Home", img: "jewels", h: 1976 }] },
+      { key: "beauty", group: "shops", title: "Daily skincare", kind: "Skincare and cosmetics", bg: "#f1d5c2", fg: "#3a130a", text: "One bottle, four ingredients and nothing to scroll past.", views: [{ label: "Home", img: "beauty", h: 1861 }] },
+      { key: "hillstay", group: "services", title: "Hill stay", kind: "Resort and cottages", bg: "#c3cfc2", fg: "#1b2a22", text: "Morning mist on the first screen, with the booking bar ready to use.", views: [{ label: "Home", img: "hillstay", h: 2328 }] },
+      { key: "homes", group: "services", title: "Interiors studio", kind: "Interiors and builders", bg: "#343d30", fg: "#ece8dc", text: "A full room with notes on each piece, and a clear week by week plan.", views: [{ label: "Home", img: "homes", h: 1811 }] },
+      { key: "app-cafe", group: "apps", app: true, title: "Café app", kind: "Order, pay and collect", bg: "#efe0ca", fg: "#2a160a", text: "Pick, pay and collect.", views: [{ label: "Screens", img: "app-cafe", h: 1033 }] },
+      { key: "app-shop", group: "apps", app: true, title: "Shop owner app", kind: "Billing, stock and daily sales", bg: "#ffdc7d", fg: "#10241d", text: "Billing, stock and sales on your phone.", views: [{ label: "Screens", img: "app-shop", h: 1033 }] },
+      { key: "cafe", group: "food", title: "Late night café", kind: "Café and takeaway", bg: "#c4672b", fg: "#1a0e06", text: "One cup, warm light, and the menu right below it.", views: [{ label: "Home", img: "cafe", h: 1882 }] },
+      { key: "gym", group: "services", title: "Strength gym", kind: "Gym and fitness", bg: "#ff5a1f", fg: "#0a0605", text: "Two words, one dumbbell, three simple plans.", views: [{ label: "Home", img: "gym", h: 1927 }] },
+      { key: "gadgets", group: "shops", title: "Headphone launch", kind: "Mobiles and electronics", bg: "#1d1c1e", fg: "#f0a765", text: "A product launch page with the details people ask about.", views: [{ label: "Home", img: "gadgets", h: 2012 }] },
+      { key: "app-stay", group: "apps", app: true, title: "Stay booking app", kind: "Cottages, dates and directions", bg: "#a9bcae", fg: "#1b2a22", text: "Choose, book and get there.", views: [{ label: "Screens", img: "app-stay", h: 1033 }] },
+      { key: "app-gym", group: "apps", app: true, title: "Gym app", kind: "Workouts, attendance and renewals", bg: "#232327", fg: "#ff9468", text: "Workouts, attendance and renewals.", views: [{ label: "Screens", img: "app-gym", h: 1033 }] },
+      { key: "cakes", group: "food", title: "Cake shop in Tamil", kind: "Bakery and cakes", bg: "#c5152b", fg: "#ffffff", text: "A complete Tamil design, for customers who read Tamil first.", views: [{ label: "Home", img: "cakes", h: 1630 }] },
+      {
+        key: "store", group: "shops", bg: "#12403c", fg: "#ffffff", title: "Eyewear store", kind: "Online store with stock admin",
+        text: "A full online shop for an optical showroom: offers on the home page, filters, lens options, online payment and a stock screen for the owner.",
+        views: [
+          { label: "Home", img: "store-home-motion", h: 2815 }, { label: "Category", img: "store-category", h: 1496 },
+          { label: "Product", img: "store-product", h: 1602 }, { label: "Checkout", img: "store-checkout", h: 1120 },
+          { label: "Stock admin", img: "store-admin", h: 750 }, { label: "Home, second option", img: "store-home", h: 1753 },
+        ],
+      },
+      {
+        key: "silk", cover: 1, group: "shops", bg: "#6d1525", fg: "#f7e3b5", title: "Heritage silk", kind: "Silk saree store",
+        text: "A rich, traditional look for a silk saree store, with collections sorted by occasion and a WhatsApp enquiry button on every page.",
+        views: [{ label: "Home", img: "silk-home", w: 1536, h: 1024 }, { label: "Collections", img: "silk-collections", w: 760, h: 1024 }, { label: "About", img: "silk-about", w: 764, h: 1024 }],
+      },
+      {
+        key: "menswear", group: "shops", bg: "#e4dccb", fg: "#1c1b19", title: "Everyday menswear", kind: "Menswear store",
+        text: "A clean online store for a men's clothing shop, from the first look to an order sent on WhatsApp.",
+        views: [{ label: "Home", img: "menswear-home", w: 962, h: 1241 }, { label: "Collections", img: "menswear-collections", w: 962, h: 984 }, { label: "Product", img: "menswear-product", w: 962, h: 1221 }, { label: "Offers", img: "menswear-offers", w: 962, h: 1219 }, { label: "Search and filters", img: "menswear-search", w: 962, h: 1196 }, { label: "Cart to WhatsApp", img: "menswear-cart", w: 962, h: 1142 }, { label: "New arrivals", img: "menswear-new", w: 962, h: 1134 }],
+      },
+      {
+        key: "handloom", group: "shops", bg: "#75573a", fg: "#fff8ee", title: "Ivory handloom", kind: "Handloom saree brand",
+        text: "A soft, premium look for a saree brand, built around one idea: see yourself in the saree before you buy.",
+        views: [{ label: "Home", img: "handloom-home", w: 741, h: 1110 }, { label: "Collection", img: "handloom-collection", w: 741, h: 1110 }, { label: "Try it on", img: "handloom-experience", w: 741, h: 1110 }, { label: "The promise", img: "handloom-promise", w: 741, h: 1110 }, { label: "Collection, second option", img: "handloom-collection-2", w: 741, h: 1110 }, { label: "Our story", img: "handloom-story-2", w: 741, h: 1110 }],
+      },
+      {
+        key: "dj", group: "services", bg: "#1a1030", fg: "#ffffff", title: "DJ and events", kind: "One website, four looks",
+        text: "The same website drawn in four styles, so the client could choose a direction before any building started.",
+        views: [
+          { label: "Neon", img: "dj-neon", h: 2441 }, { label: "Gold", img: "dj-gold", h: 2492 },
+          { label: "Festival", img: "dj-pop", h: 2417 }, { label: "Minimal", img: "dj-minimal", h: 2648 },
+        ],
+      },
+    ],
+    built: { title: "Built and live", text: "Eco Connex is a client store we designed and built. Open it and try the search, the cart and the WhatsApp checkout.", cta: "Open ecoconnex.in", href: "https://ecoconnex.in", img: "../assets/work/eco-scroll.webp", w: 1120, h: 3264 },
+  },
+
   // Project planner: taps become a ready WhatsApp message.
   plan: {
     tag: "Plan Your Project",
     heading: "Tap what you need. Your message writes itself.",
     needLabel: "What do you need?",
-    needs: ["Business website", "Online store", "Billing software", "AI promo video", "Reel editing", "Google ranking (SEO)", "Social media marketing"],
+    needs: ["Business website", "Online store", "Mobile app", "Billing software", "AI promo video", "Reel editing", "Google ranking (SEO)", "Social media marketing"],
     bizLabel: "Your business",
     bizPlaceholder: "Example: textile shop in Arani",
     whenLabel: "When do you want to start?",
@@ -269,6 +334,8 @@ window.SITE_CONTENT = {
         previewUrl: "ecoconnex.in",
         previewImage: "assets/ecoconnex-preview.jpg",
         previewImageAlt: "Screenshot of the Eco Connex homepage — an EV spare parts online store with product categories, a hero banner and shop-now call to action.",
+        // Full-page captures that glide inside the frame.
+        tour: { desktop: "assets/work/eco-scroll.webp", phone: "assets/work/eco-scroll-phone.webp" },
         link: "https://ecoconnex.in",
         ctaLabel: "View Project",
       },
@@ -320,6 +387,7 @@ window.SITE_CONTENT = {
     items: [
       { q: "What type of websites do you build?", a: "We build modern, responsive business websites tailored to the business, audience and goals." },
       { q: "Do you build e-commerce websites?", a: "Yes. We can build e-commerce experiences designed around products, customers, payments and business requirements." },
+      { q: "Do you build mobile apps?", a: "Yes. We design and build Android and iPhone apps. We show you the screens first, and start building once you approve them." },
       { q: "Can you build a website from scratch?", a: "Yes. We can take a project from initial idea and planning through design, development and launch." },
       { q: "Do you provide billing software?", a: "Yes. We provide practical billing software solutions based on the business workflow and requirements." },
       { q: "Do you provide SEO and digital marketing?", a: "Yes. SEO and digital marketing can be provided as part of a broader digital growth strategy or as individual services." },
@@ -378,7 +446,7 @@ window.SITE_CONTENT = {
       submitLabelError: "Something went wrong — try again",
       submitNote: "We'll review your enquiry and get back to you.",
       requiredNote: "Fields marked * are required.",
-      services: ["Website Development", "E-commerce", "Billing Software", "Digital Marketing", "SEO", "Not sure yet"],
+      services: ["Website Development", "E-commerce", "App Development", "Billing Software", "Digital Marketing", "SEO", "Not sure yet"],
     },
   },
 
@@ -398,7 +466,7 @@ window.SITE_CONTENT = {
         {
           heading: "Who we are",
           paragraphs: [
-            "ShutterLockSolutions (\"we\", \"us\") provides website development, e-commerce, billing software, digital marketing, SEO and AI promotional video services. This policy explains what information we collect through this website and how we use it.",
+            "ShutterLockSolutions (\"we\", \"us\") provides website development, e-commerce, app development, billing software, digital marketing, SEO and AI promotional video services. This policy explains what information we collect through this website and how we use it.",
           ],
         },
         {
@@ -448,6 +516,7 @@ window.SITE_CONTENT = {
       { label: "Home", href: "#top" },
       { label: "Services", href: "#services" },
       { label: "Our Work", href: "#work" },
+      { label: "Designs", href: "/designs/" },
       { label: "About", href: "#why" },
       { label: "FAQ", href: "#faq" },
       { label: "Contact", href: "#contact" },
@@ -598,6 +667,73 @@ window.SITE_CONTENT = {
       cta: {
         heading: "Ready to sell online without the friction?",
         lead: "Let's talk about what your store needs.",
+      },
+    },
+
+    "app-development": {
+      slug: "app-development",
+      navLabel: "App Development",
+      seo: {
+        title: "Mobile App Development, Android and iPhone | ShutterLockSolutions",
+        description: "We design and build Android and iPhone apps for shops, cafés, gyms, stays and service businesses. See your app screens before we build anything.",
+      },
+      hero: {
+        eyebrow: "App Development",
+        banner: "app-development-banner",
+        headline: "Your business, one tap away on every phone.",
+        headlineAccentWords: 3,
+        description: "Android and iPhone apps for orders, bookings, billing and your team. You see and approve every screen before we build.",
+        ctaPrimary: { label: "Start Your Project" },
+        ctaSecondary: { label: "Talk on WhatsApp" },
+      },
+      problem: {
+        tag: "The Problem",
+        heading: "Calls, chats and notebooks stop working as you grow.",
+        points: [
+          "Orders get lost in chat messages",
+          "Customers call just to ask the status",
+          "Regular customers have no easy way to reorder",
+          "Bookings are written in a notebook",
+          "Staff and owner see different numbers",
+          "Renewals and reminders are missed",
+        ],
+      },
+      solution: {
+        tag: "Our Approach",
+        heading: "We draw the screens first, then build the app.",
+        body: "We start with what your customer or staff needs to do in the app, and draw those screens. You try them on your own phone and ask for changes. Building starts only when the screens feel right to you.",
+      },
+      features: {
+        tag: "What's Included",
+        heading: "What we take care of.",
+        items: [
+          { num: "01", title: "Screen Design", description: "Every screen in your colours, shown on a phone before building starts." },
+          { num: "02", title: "Android and iPhone", description: "One app planned for both, so all your customers can use it." },
+          { num: "03", title: "Payments and Alerts", description: "UPI and card payments, order updates and reminders where you need them." },
+          { num: "04", title: "Owner's View", description: "A simple place for you to manage orders, items and customers." },
+        ],
+      },
+      benefits: {
+        tag: "Business Outcome",
+        heading: "What an app changes for you.",
+        points: [
+          "Regular customers can reorder in a few taps",
+          "Fewer calls about timing and status",
+          "Bookings and bills in one place",
+          "Offers and reminders reach people directly",
+          "You can check the business from anywhere",
+        ],
+      },
+      faqs: [
+        { q: "Can I see the app before you build it?", a: "Yes. We design the main screens first and you can open them on your phone. Our Designs page has four app concepts you can look at now." },
+        { q: "Do I need both Android and iPhone?", a: "Not always. We look at what your customers use and suggest where to start." },
+        { q: "Will the app be on Play Store and App Store?", a: "Yes, we help you publish it. The stores charge their own account fees and review each app before it goes live." },
+        { q: "How long does an app take?", a: "It depends on the number of screens and features. We give you a timeline once the screens are decided." },
+        { q: "Can the app work with my website?", a: "Yes. The app and website can share the same products, orders and customers." },
+      ],
+      cta: {
+        heading: "What should your app do first?",
+        lead: "Tell us in one line. We'll show you how it could look.",
       },
     },
 
