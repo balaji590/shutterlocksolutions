@@ -596,7 +596,7 @@
           h("p", {}, [service.hero.description]),
           h("div", { class: "quiz-result-actions" }, [
             h("a", { href: "services/index.html?service=" + slug, class: "btn-primary" }, [q.resultCtaPrimary + " →"]),
-            h("a", { href: whatsappLink(), target: "_blank", rel: "noopener", class: "btn-outline-dark" }, [q.resultCtaSecondary]),
+            h("a", { href: whatsappLink("Hi ShutterLockSolutions, I'm interested in " + service.navLabel + " for my business."), target: "_blank", rel: "noopener", class: "btn-outline-dark" }, [q.resultCtaSecondary]),
           ]),
           h("button", { type: "button", class: "quiz-retake" }, [q.retakeLabel]),
         ])
@@ -759,8 +759,11 @@
       }
 
       const reelPanel = (t) => h("div", { class: "wt-reels" }, [
-        h("div", { class: "reels-grid" }, C.reels.items.filter((i) => i.group === t.key).map((i) => h("figure", { class: "reel-card" }, [
-          h("video", { src: i.video, poster: i.poster, controls: "controls", preload: "none", playsinline: "playsinline", "aria-label": i.label }),
+        h("div", { class: "reels-grid" }, C.reels.items.map((i, n) => i.group !== t.key ? null : h("figure", { class: "reel-card" }, [
+          h("button", { type: "button", class: "reel-open", "data-reel": String(n), "aria-label": "Play " + i.label }, [
+            h("img", { src: i.poster, alt: "", loading: "lazy", width: "720", height: "1280" }),
+            h("span", { class: "reel-play", "aria-hidden": "true" }, [h("svg", { viewBox: "0 0 24 24", width: "26", height: "26", html: '<path d="M8 5.2v13.6L19 12z" fill="currentColor"/>' })]),
+          ]),
           h("figcaption", {}, [i.label]),
         ]))),
         h("div", { class: "wt-side" }, [
@@ -835,6 +838,146 @@
    * (Phase 2) and the capability-chip styling from the portfolio case
    * study — no new visual system introduced for this section.
    * ------------------------------------------------------------------- */
+  /* Full-screen reel viewer: swipe, arrow keys or buttons to move. */
+  const ReelViewerComponent = {
+    render() {
+      const arrow = (d) => h("svg", { viewBox: "0 0 24 24", width: "22", height: "22", fill: "none", "aria-hidden": "true", html: '<path d="' + d + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' });
+      document.body.appendChild(h("dialog", { class: "rv", id: "reelViewer", "aria-label": "Reel viewer", "data-lenis-prevent": "" }, [
+        h("button", { type: "button", class: "rv-btn rv-close", "aria-label": "Close" }, [arrow("M6 6l12 12M18 6L6 18")]),
+        h("div", { class: "rv-body" }, [
+          h("button", { type: "button", class: "rv-btn rv-prev", "aria-label": "Previous reel" }, [arrow("M15 5l-7 7 7 7")]),
+          h("video", { controls: "controls", playsinline: "playsinline", preload: "none" }),
+          h("button", { type: "button", class: "rv-btn rv-next", "aria-label": "Next reel" }, [arrow("M9 5l7 7-7 7")]),
+        ]),
+        h("div", { class: "rv-foot" }, [
+          h("p", { "aria-live": "polite" }, [h("strong", {}), h("span", {})]),
+          h("a", { class: "btn-primary", target: "_blank", rel: "noopener" }, ["I want a video like this"]),
+        ]),
+      ]));
+    },
+    bind() {
+      const box = document.getElementById("reelViewer");
+      if (!box || !box.showModal) {
+        // Very old browsers: open the file directly.
+        document.querySelectorAll(".reel-open").forEach((b) => b.addEventListener("click", () => window.open(C.reels.items[+b.dataset.reel].video)));
+        return;
+      }
+      const items = C.reels.items, video = box.querySelector("video"), link = box.querySelector(".rv-foot a");
+      let list = [], at = 0;
+      const show = (step) => {
+        at = (at + step + list.length) % list.length;
+        const it = items[list[at]];
+        video.poster = it.poster;
+        video.src = it.video;
+        video.setAttribute("aria-label", it.label);
+        box.querySelector("strong").textContent = it.label;
+        box.querySelector(".rv-foot span").textContent = (at + 1) + " of " + list.length;
+        link.href = whatsappLink("Hi ShutterLockSolutions, I saw your \"" + it.label + "\" and I want a video like this for my business.");
+        const p = video.play();
+        if (p) p.catch(() => {});
+        trackEvent("reel_view", { reel: it.label });
+      };
+      // The opened tab's reels come first, then the rest.
+      const order = Array.prototype.map.call(document.querySelectorAll(".reel-open"), (b) => +b.dataset.reel);
+      document.querySelectorAll(".reel-open").forEach((b) => b.addEventListener("click", () => {
+        list = order; at = order.indexOf(+b.dataset.reel);
+        box.showModal();
+        if (window.siteScroll) window.siteScroll.stop();
+        show(0);
+      }));
+      box.querySelector(".rv-prev").addEventListener("click", () => show(-1));
+      box.querySelector(".rv-next").addEventListener("click", () => show(1));
+      box.querySelector(".rv-close").addEventListener("click", () => box.close());
+      box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("rv-body")) box.close(); });
+      box.addEventListener("close", () => {
+        video.pause(); video.removeAttribute("src"); video.load();
+        if (window.siteScroll) window.siteScroll.start();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.target === video) return;
+        if (e.key === "ArrowRight") show(1);
+        if (e.key === "ArrowLeft") show(-1);
+      });
+      let x0 = 0, y0 = 0;
+      video.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      video.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        // Ignore drags that start on the seek bar.
+        if (y0 > video.getBoundingClientRect().bottom - 70) return;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) > 55) show((Math.abs(dx) > Math.abs(dy) ? dx : dy) < 0 ? 1 : -1);
+      }, { passive: true });
+    },
+  };
+
+  /* Project planner: choices turn into a WhatsApp message. */
+  const chip = (type, name, label) => h("label", { class: "chip" }, [h("input", { type, name, value: label }), h("span", {}, [label])]);
+  const PlanComponent = {
+    render() {
+      const p = C.plan;
+      mount("plan-mount", h("section", { class: "plan", id: "plan" }, [
+        h("div", { class: "p-head reveal" }, [h("span", { class: "tag mono" }, [p.tag]), h("h2", {}, [p.heading])]),
+        h("form", { class: "plan-grid reveal", id: "planForm" }, [
+          h("div", { class: "plan-ask" }, [
+            h("fieldset", {}, [h("legend", {}, [p.needLabel]), h("div", { class: "chips" }, p.needs.map((n) => chip("checkbox", "need", n)))]),
+            h("label", { class: "plan-biz" }, [h("span", {}, [p.bizLabel]), h("input", { type: "text", name: "biz", maxlength: "80", placeholder: p.bizPlaceholder, autocomplete: "organization" })]),
+            h("fieldset", {}, [h("legend", {}, [p.whenLabel]), h("div", { class: "chips" }, p.whens.map((n) => chip("radio", "when", n)))]),
+          ]),
+          h("div", { class: "plan-out" }, [
+            h("p", { class: "plan-msg", "aria-live": "polite" }),
+            h("a", { class: "btn-primary", target: "_blank", rel: "noopener" }, [p.sendLabel + " →"]),
+            h("small", {}, [p.note]),
+          ]),
+        ]),
+      ]));
+    },
+    bind() {
+      const form = document.getElementById("planForm");
+      if (!form) return;
+      const msg = form.querySelector(".plan-msg"), send = form.querySelector(".plan-out a");
+      const update = () => {
+        const d = new FormData(form), needs = d.getAll("need"), biz = d.get("biz").trim(), when = d.get("when");
+        const lines = ["Hi ShutterLockSolutions,"];
+        lines.push(needs.length ? "I need: " + needs.join(", ") + "." : "I want to talk about a project.");
+        if (biz) lines.push("My business: " + biz + ".");
+        if (when) lines.push(when === "Just exploring" ? "I'm just exploring for now." : "I want to start " + when.toLowerCase() + ".");
+        const text = lines.join("\n");
+        msg.textContent = text;
+        send.href = whatsappLink(text);
+      };
+      form.addEventListener("input", update);
+      form.addEventListener("submit", (e) => { e.preventDefault(); send.click(); });
+      update();
+    },
+  };
+
+  /* Call request: a day and a part of the day, sent on WhatsApp. */
+  const CallTimeComponent = {
+    node() {
+      const c = C.callback, days = [];
+      for (let i = 1; i <= 5; i++) {
+        const d = new Date(); d.setDate(d.getDate() + i);
+        days.push(d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }));
+      }
+      const form = h("form", { class: "calltime reveal" }, [
+        h("h3", {}, [c.heading]),
+        h("div", { class: "chips", role: "group", "aria-label": "Day" }, days.map((d) => chip("radio", "day", d))),
+        h("div", { class: "chips", role: "group", "aria-label": "Time" }, c.slots.map((d) => chip("radio", "slot", d))),
+        h("a", { class: "btn-primary", target: "_blank", rel: "noopener" }, [c.sendLabel + " →"]),
+        h("small", {}, [c.note]),
+      ]);
+      form.querySelector("[name=day]").checked = true;
+      form.querySelector("[name=slot]").checked = true;
+      const update = () => {
+        const d = new FormData(form);
+        form.querySelector("a").href = whatsappLink("Hi ShutterLockSolutions, please call me on " + d.get("day") + ", " + d.get("slot").toLowerCase() + ".");
+      };
+      form.addEventListener("input", update);
+      form.addEventListener("submit", (e) => e.preventDefault());
+      update();
+      return form;
+    },
+  };
+
   const AiVideoComponent = {
     render() {
       const av = C.aiVideoSection;
@@ -1138,6 +1281,7 @@
             C.contactSection.lead ? h("p", {}, [C.contactSection.lead]) : null,
           ]),
           details,
+          CallTimeComponent.node(),
           reassurance,
         ]),
         form,
@@ -1266,6 +1410,8 @@
       if (!panel || !overlay) return;
 
       let lastFocused = null;
+      let busy = false;
+      document.addEventListener("input", () => { busy = true; }, { once: true });
       function open() {
         lastFocused = document.activeElement;
         panel.classList.add("open");
@@ -1293,6 +1439,9 @@
       try {
         if (!sessionStorage.getItem(AUTO_OPEN_KEY)) {
           setTimeout(() => {
+            // Never interrupt someone who is already filling something in or
+            // watching a reel.
+            if (busy || document.querySelector("dialog[open]")) return;
             if (!panel.classList.contains("open")) open();
             try { sessionStorage.setItem(AUTO_OPEN_KEY, "1"); } catch (err) {}
           }, 30000);
@@ -1300,7 +1449,7 @@
       } catch (err) {
         // sessionStorage unavailable (e.g. strict privacy mode) — fall back
         // to a one-time auto-open for this page load only.
-        setTimeout(() => { if (!panel.classList.contains("open")) open(); }, 4000);
+        setTimeout(() => { if (!busy && !panel.classList.contains("open")) open(); }, 30000);
       }
 
       const form = panel.querySelector(".qe-form");
@@ -1363,7 +1512,7 @@
       // Hero -> Trust strip -> Journey -> Services -> Quiz -> Why ->
       // Portfolio -> Process -> Benefits -> FAQ -> CTA -> Contact -> Footer
       HeaderComponent, HeroComponent, ValueStripComponent, JourneyComponent,
-      ServicesComponent, QuizComponent, WhyComponent, WorkComponent, AiVideoComponent, PricingComponent, ProcessComponent,
+      ServicesComponent, QuizComponent, WhyComponent, WorkComponent, ReelViewerComponent, PlanComponent, AiVideoComponent, PricingComponent, ProcessComponent,
       TransformComponent, FaqComponent, CtaComponent, ContactComponent, FooterComponent,
       QuickEnquiryComponent,
     ],

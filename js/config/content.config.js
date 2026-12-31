@@ -202,6 +202,28 @@ window.SITE_CONTENT = {
     ],
   },
 
+  // Project planner: taps become a ready WhatsApp message.
+  plan: {
+    tag: "Plan Your Project",
+    heading: "Tap what you need. Your message writes itself.",
+    needLabel: "What do you need?",
+    needs: ["Business website", "Online store", "Billing software", "AI promo video", "Reel editing", "Google ranking (SEO)", "Social media marketing"],
+    bizLabel: "Your business",
+    bizPlaceholder: "Example: textile shop in Arani",
+    whenLabel: "When do you want to start?",
+    whens: ["This week", "This month", "Just exploring"],
+    sendLabel: "Send on WhatsApp",
+    note: "Opens WhatsApp with this message. You can edit it before sending.",
+  },
+
+  // Preferred call time in the contact section.
+  callback: {
+    heading: "Prefer a call? Pick a time.",
+    slots: ["Morning", "Afternoon", "Evening"],
+    sendLabel: "Request this call",
+    note: "We'll confirm the exact time on WhatsApp.",
+  },
+
   work: {
     tag: "Our Work",
     // Tabs above the preview. "site" shows the project below; the other two
