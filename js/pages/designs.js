@@ -161,6 +161,10 @@
         ]),
       ]));
 
+      // designs/#gym opens that design straight away.
+      const asked = P.find((p) => "#" + p.key === window.location.hash);
+      if (asked) window.setTimeout(() => open(asked, 0), 350);
+
       S.FooterComponent.render("../index.html");
       S.HeaderComponent.bind();
       document.querySelectorAll(".desknav a[href='/designs/']").forEach((a) => a.setAttribute("aria-current", "page"));

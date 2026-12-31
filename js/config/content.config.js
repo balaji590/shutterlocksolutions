@@ -53,12 +53,14 @@ window.SITE_CONTENT = {
     lead: "From websites, online stores and mobile apps to billing software, digital marketing, SEO, video editing and AI-powered videos — we build digital solutions that help businesses grow.",
     ctaPrimary: { label: "Start Your Project", href: "#contact" },
     ctaSecondary: { label: "Explore Our Services", href: "#services" },
-    // Work that floats around the headline. `tab` is the Our Work tab it opens.
-    orbit: [
-      { img: "eco", tab: "site", wide: true }, { img: "muse", tab: "ai" }, { img: "plugins", tab: "edit" },
-      { img: "home", tab: "site" }, { img: "widget", tab: "ai" }, { img: "map", tab: "edit" },
-      { img: "ecoad", tab: "ai" }, { img: "products", tab: "site" }, { img: "tips", tab: "edit" },
-      { img: "face", tab: "ai" }, { img: "promo", tab: "ai" },
+    // Designs that take turns on the laptop and the phone (assets/home/).
+    screens: [
+      { name: "Fine jewellery", lap: "jewels", ph: "app-stay1" },
+      { name: "Late night café", lap: "cafe", ph: "app-cafe1" },
+      { name: "Hill stay", lap: "hillstay", ph: "app-stay2" },
+      { name: "Headphone launch", lap: "gadgets", ph: "app-shop1" },
+      { name: "Strength gym", lap: "gym", ph: "app-gym2" },
+      { name: "Daily skincare", lap: "beauty", ph: "app-cafe3" },
     ],
   },
 
@@ -97,6 +99,7 @@ window.SITE_CONTENT = {
         title: "Website Development",
         description: "Modern, responsive websites that turn visitors into customers.",
         slug: "website-development",
+        tile: { img: "web", bg: "#2a5296", fg: "#ffffff", wide: true },
         icon: "website",
       },
       {
@@ -104,6 +107,7 @@ window.SITE_CONTENT = {
         title: "E-commerce",
         description: "Online stores designed for browsing, trust and conversion.",
         slug: "ecommerce",
+        tile: { img: "shop", bg: "#d9834a", fg: "#22100a" },
         icon: "cart",
       },
       {
@@ -111,6 +115,7 @@ window.SITE_CONTENT = {
         title: "App Development",
         description: "Android and iPhone apps for orders, bookings, billing and your team.",
         slug: "app-development",
+        tile: { img: "app", bg: "#d9b066", fg: "#231703" },
         icon: "code",
       },
       {
@@ -118,6 +123,7 @@ window.SITE_CONTENT = {
         title: "Billing Software",
         description: "Practical software that simplifies billing and business operations.",
         slug: "billing-software",
+        tile: { img: "bill", bg: "#1d7a5e", fg: "#ffffff" },
         icon: "invoice",
       },
       {
@@ -125,6 +131,7 @@ window.SITE_CONTENT = {
         title: "Digital Marketing",
         description: "Reach the right audience and build a stronger digital presence.",
         slug: "digital-marketing",
+        tile: { img: "mkt", bg: "#d63d38", fg: "#ffffff" },
         icon: "megaphone",
       },
       {
@@ -132,6 +139,7 @@ window.SITE_CONTENT = {
         title: "SEO",
         description: "Improve discoverability so customers find your business online.",
         slug: "seo",
+        tile: { img: "seo", bg: "#a9c0b1", fg: "#12302c" },
         icon: "search",
       },
       {
@@ -139,6 +147,7 @@ window.SITE_CONTENT = {
         title: "AI Promotional Videos",
         description: "Scroll-stopping promotional videos created and edited with AI, built for your business.",
         slug: "ai-promotional-videos",
+        tile: { img: "vid", bg: "#3d3370", fg: "#ffffff", wide: true },
         icon: "video",
       },
     ],
@@ -216,6 +225,7 @@ window.SITE_CONTENT = {
     heading: "See it before we build it.",
     lead: "Websites and mobile apps, designed first. You pick the look and ask for changes, then we build it.",
     note: "These are design concepts. The names, prices, ratings and numbers inside them are samples.",
+    home: ["hillstay", "app-shop", "gadgets", "homes"], // shown on the home page
     groups: [["all", "All designs"], ["shops", "Shops"], ["food", "Food"], ["services", "Services and stays"], ["apps", "Mobile apps"]],
     // `bg` and `fg` colour the gallery tile.
     projects: [
